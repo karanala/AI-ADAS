@@ -1,0 +1,15 @@
+@startuml
+title System Architecture - SAR-0099
+
+package "System Boundary" {
+    actor "Data Source" as DS
+    component "Data Ingestion Service" as DIS
+    component "Data Merger" as DM
+    database "Unified Data Store" as UDS
+}
+
+DS -> DIS : MTSD/GRSRB Data
+DIS -> DM : Raw Data Stream
+DM -> UDS : Unified Data Structure
+UDS -> DM : Confirmation
+@enduml

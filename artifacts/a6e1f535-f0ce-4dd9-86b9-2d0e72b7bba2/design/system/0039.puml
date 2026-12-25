@@ -1,0 +1,41 @@
+@startuml
+title System Architecture: Network Packet Stream (SAR-0039)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External Network Monitor" as Monitor
+participant "Wireshark Protocol Analyzer" as Wireshark
+boundary "System Boundary" as SystemBoundary
+
+package "System Architecture" {
+    component "Turn Signal Data Provider" as DataProvider
+    component "Network Packet Streamer" as PacketStreamer
+    component "Protocol Handler" as ProtocolHandler
+}
+
+node "Network Interface" {
+    queue "Packet Stream" as Stream
+}
+
+== Data Flow ==
+
+Monitor -> Wireshark : Access Data
+Wireshark -> SystemBoundary : Request Stream
+SystemBoundary -> ProtocolHandler : Forward Request
+
+ProtocolHandler -> DataProvider : Request Turn Signal Status
+DataProvider -> ProtocolHandler : Status Data
+
+ProtocolHandler -> PacketStreamer : Prepare Packet
+PacketStreamer -> Stream : Inject Packet Data
+
+Stream -> Wireshark : Provide Network Packet Stream
+Wireshark -> Monitor : Display Turn Signal Status
+
+legend
+  Requirement: SYS-01@G6/SYS-0039
+  The system shall provide a network packet stream containing turn signal status data accessible via the Wireshark protocol analyzer.
+endlegend
+
+@enduml

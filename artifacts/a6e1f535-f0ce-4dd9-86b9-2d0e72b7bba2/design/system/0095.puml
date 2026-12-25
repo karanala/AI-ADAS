@@ -1,0 +1,24 @@
+@startuml
+title System Architecture - SAR-0095
+
+package "External Environment" {
+    actor "Traffic Environment" as Env
+}
+
+package "System Boundary" {
+    component "Sign Detection Module" as SDM
+    component "Categorization Engine" as CE
+    interface "Sign Data" as SD_Int
+    
+    SDM -> SD_Int : "Raw Image Data"
+    CE -> SD_Int : "Categorized Data"
+}
+
+actor "System Operator" as Op
+
+Env -> SDM : "Visual Input"
+SDM -> CE : "Detected Sign"
+CE -> Op : "Categorized Speed Sign"
+
+note right of SDM : Accuracy >= 95%
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title System Architecture: Red Carpet Transformation Parameter Calculation (SAR-0048)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle Environment" as Environment
+actor "User/System Monitor" as Monitor
+
+package "System Boundary" {
+    
+    component "Visual Input Processor" as VisualInput {
+        port "Camera Feed" as Port_In
+    }
+
+    component "Transformation Parameter Calculator" as Calculator {
+        note right: Accuracy: ±0.5%
+    }
+
+    component "Data Output Interface" as OutputInterface
+    
+    database "System Parameters" as DB
+}
+
+Environment -> VisualInput : Provides visual input of red carpet
+VisualInput -> Calculator : Sends processed visual data
+Calculator -> DB : Retrieves/Stores parameters
+Calculator -> OutputInterface : Sends calculated transformation parameters
+OutputInterface -> Monitor : Displays results
+
+note bottom of Calculator
+  Requirement: SYS-0048
+  Calculate transformation parameters 
+  based on red carpet visual input.
+end note
+
+@enduml

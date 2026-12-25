@@ -1,0 +1,35 @@
+@startuml
+title System Architecture: Simulation Module (SAR-0018)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "System Boundary" {
+    [Simulation Module] as SimModule
+    
+    component "Synthetic Data Generator" as DataGen
+    component "Camera Input Emulator" as CamSim
+    component "Sensor Reader Emulator" as SensorSim
+    
+    [Simulation Module] --> [Synthetic Data Generator] : manages
+    [Synthetic Data Generator] --> [Camera Input Emulator] : generates
+    [Synthetic Data Generator] --> [Sensor Reader Emulator] : generates
+}
+
+== External Actors ==
+actor "Experimental Environment" as Env
+actor "System Input Handler" as InputHandler
+
+== Interactions ==
+Env -> [Camera Input Emulator] : Provides experimental conditions
+[Camera Input Emulator] -> [Simulation Module] : Synthetic Camera Data
+[Sensor Reader Emulator] -> [Simulation Module] : Synthetic Sensor Data
+[Simulation Module] -> InputHandler : Replicated Input Data
+
+legend
+    Description:
+    The system provides a simulation module to generate synthetic 
+    camera and sensor reader input data to replicate experimental conditions.
+endlegend
+@enduml

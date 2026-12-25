@@ -1,0 +1,18 @@
+@startuml
+title System Architecture - STK-0113
+
+actor "User" as User
+package "System Boundary" {
+    component "CLI Interface" as CLI
+    component "Script Processor" as Script
+    database "Data Files" as Files
+}
+
+User -> CLI : Execute command
+CLI -> Script : Trigger conversion
+Script -> Files : Read H5 data
+Files --> Script : Data stream
+Script -> Files : Write PB data
+Script --> CLI : Completion status
+CLI --> User : Display output
+@enduml

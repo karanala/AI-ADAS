@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - SAR-0007
+
+== System Boundary ==
+node "System Boundary" {
+    component [GPS Data Processor] as Processor
+    component [LAN Interface] as LAN_Interface
+}
+
+== External Entities ==
+actor "GPS Source" as GPS_Source
+node "Local Area Network" as LAN
+
+== Interactions ==
+GPS_Source <-> LAN : "GPS Data Stream"
+LAN <-> LAN_Interface : "Network Protocol"
+LAN_Interface <-> Processor : "Data Transfer"
+Processor : "Provide GPS Data"
+
+legend
+  System Boundary: The scope of the system under development.
+  Actors: External entities providing or receiving data.
+  Interfaces: Communication paths between components and actors.
+endlegend
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title System Architecture: Lane Line Detection Module
+
+package "System Boundary" {
+    component "Segmentation Mask Source" as SMS
+    component "Lane Line Detection Module" as LLDM
+    component "Probabilistic Hough Transform" as PHT
+    component "Detection Output" as DO
+}
+
+actor "Environment" as Env
+actor "System Controller" as SC
+
+Env -> SMS : Provide Raw Image Data
+SMS -> LLDM : Segmentation Mask
+LLDM -> PHT : Raw Line Segments
+PHT -> LLDM : Detected Line Parameters
+LLDM -> DO : Processed Lane Data
+DO -> SC : Detection Results
+@enduml

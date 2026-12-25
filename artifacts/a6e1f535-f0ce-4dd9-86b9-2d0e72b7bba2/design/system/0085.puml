@@ -1,0 +1,23 @@
+@startuml
+title System Architecture: Model Conversion System
+
+actor "User" as User
+actor "External Repository" as Repo
+
+package "System Boundary" {
+    component "Conversion API" as API
+    component "Repository Manager" as RM
+    component "Conversion Engine" as CE
+    component "Model Processor" as MP
+}
+
+User -> API : Request Conversion
+API -> RM : Fetch Repository Data
+RM -> Repo : Access Repository
+Repo -> RM : Return Source Data
+RM -> CE : Provide Source Data
+CE -> MP : Execute Conversion
+MP -> CE : Return ONNX Model
+CE -> API : Confirm Success
+API -> User : Provide ONNX Model
+@enduml

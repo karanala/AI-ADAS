@@ -1,0 +1,26 @@
+@startuml
+title System Architecture - SAR-0086
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Environment Manager" as EM
+    component "Configuration Store" as CS
+    component "Virtual Environment" as VE
+    component "Training Environment" as TE
+
+    interface "Config API" as API
+    interface "Instance Control" as IC
+}
+
+User -> API : Request Environment
+API -> EM : Initiate Instance
+EM -> CS : Fetch Unique Parameters
+CS -> EM : Return Parameters
+EM -> VE : Instantiate Environment
+VE -> TE : Isolate Configuration
+EM -> User : Confirm Success
+
+note right of VE : Unique Configuration Parameters
+note right of TE : Training Environment Data
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+title System Architecture - STK-0108
+
+package "External Environment" {
+    actor "Data Provider" as DP
+}
+
+package "System Boundary" {
+    component "Input Handler" as IH
+    component "Schema Validator" as SV
+    component "Data Processor" as DP_Proc
+    
+    interface "Validation Result" as VR
+}
+
+DP -> IH : Submit Dataset
+IH -> SV : Validate Schema
+SV -> VR : Validation Status
+SV -> IH : Return Status
+IH -> DP_Proc : Forward Valid Data
+DP_Proc -> DP : Processing Confirmation
+
+note right of SV : Validates schema and structural format
+@enduml

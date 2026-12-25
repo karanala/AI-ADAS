@@ -1,0 +1,33 @@
+@startuml
+title System Architecture: Port Detection Indicator (SAR-0036)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "Vehicle Control System" {
+    
+    component [Port Detection Sensor] as Sensor
+    component [Status Processing Logic] as Logic
+    component [Visual Indicator Interface] as UI
+    
+    database "Port Status Data" as DB
+}
+
+== External Actors ==
+actor "Driver" as Driver
+actor "Vehicle Hardware" as Hardware
+
+== Interactions ==
+Hardware -> Sensor : Port Signal (Areas 4-9)
+Sensor -> Logic : Detection Status
+Logic -> DB : Update Port State
+Logic -> UI : Trigger Visual Indicator
+UI -> Driver : Display Port Status (Not Detected)
+
+== Architecture Mapping ==
+note right of UI : Requirement: SYS-01@G6/SYS-0036
+note right of Logic : Logic identifies ports not detected beneath steering column
+note right of Sensor : Monitors Areas 4 through 9
+
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+title System Architecture: Line Detection (SAR-0151)
+
+package "System Boundary" {
+    actor "Image Source" as Source
+    component "Image Processor" as Processor
+    component "Hough Transform Engine" as Engine
+    component "Detection Result" as Result
+}
+
+Source -> Processor : Provide Image Data
+Processor -> Engine : Execute Hough Line Transform
+Engine -> Engine : Calculate Line Parameters
+Engine -> Processor : Return Detected Lines
+Processor -> Result : Validate Accuracy (>95% for >10 deg)
+Result -> Processor : Confirm Detection
+@enduml

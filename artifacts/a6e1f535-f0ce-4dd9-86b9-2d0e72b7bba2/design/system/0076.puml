@@ -1,0 +1,41 @@
+@startuml
+title System Architecture: CenterNet Detection Repository (SAR-0076)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Scientist" as DS
+actor "Application Developer" as AD
+
+package "System Boundary" {
+    component [CenterNet Model Repository] as Repository {
+        [Model Storage] as Storage
+        [Class Definitions] as Classes
+        [Inference Engine] as Engine
+    }
+
+    database "Training Data" as TrainingData
+    
+    note right of Classes
+      Supported Classes:
+      - person
+      - rider
+      - car
+      - bus
+      - truck
+      - bike
+      - motor
+      - traffic light
+      - traffic sign
+      - train
+    end note
+}
+
+DS --> Repository : "Access Models"
+AD --> Repository : "Integrate Detection"
+Repository <.. TrainingData : "Derived from"
+
+Repository --> Engine : "Execute Inference"
+Engine --> Storage : "Retrieve Weights"
+
+@enduml

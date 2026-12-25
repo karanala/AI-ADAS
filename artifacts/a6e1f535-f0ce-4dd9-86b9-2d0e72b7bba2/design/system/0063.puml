@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: Over-speed Warning System (SAR-0063)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+package "System Boundary" {
+    
+    component [Velocity Sensor] as Sensor
+    component [Speed Processing Unit] as Processor
+    component [Alert Generator] as Alerter
+    
+    database "Threshold Configuration" as Config
+    note right of Config : Threshold = 100 km/h
+}
+
+actor "Vehicle Operator" as Operator
+actor "Vehicle Environment" as Environment
+
+== Interactions ==
+
+Environment -> Sensor : Provides Velocity Data
+Sensor -> Processor : Sends Measured Velocity
+Processor -> Config : Retrieves Threshold
+Config --> Processor : 100 km/h
+
+Processor -> Alerter : Trigger Alert (if Velocity > 100 km/h)
+Alerter -> Operator : Displays Over-speed Warning Alert
+
+@enduml

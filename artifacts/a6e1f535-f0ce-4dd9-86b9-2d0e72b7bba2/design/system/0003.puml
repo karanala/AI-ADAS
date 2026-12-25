@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: Lane Departure Warning (SAR-0003)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "Lane Departure Warning System" {
+    
+    component [Trajectory Detection Module] as TDM
+    component [Lane Marking Analysis] as LMA
+    component [Warning Logic Engine] as WLE
+    component [Alert Interface] as AI
+    
+    database "Trajectory Data" as DB
+}
+
+== External Actors ==
+actor "Vehicle Sensor Suite" as Sensors
+actor "Driver" as Driver
+
+== Interactions ==
+Sensors -> TDM : Raw Trajectory Data
+TDM -> LMA : Detected Trajectory
+LMA -> WLE : Lane Crossing Event
+WLE -> AI : Trigger Warning (within 200ms)
+AI -> Driver : Visual/Auditory Alert
+
+== Interfaces ==
+interface "Trajectory Stream" as I1
+interface "Warning Signal" as I2
+
+TDM -- I1
+AI -- I2
+
+@enduml

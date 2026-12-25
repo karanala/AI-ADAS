@@ -1,0 +1,19 @@
+@startuml
+title System Architecture: File Path Configuration
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Interface" as ConfigUI
+    component "Command Line Argument Parser" as CLIParser
+    component "convert_h5_to_pb.py" as Script
+    
+    database "Input/Output Files" as Files
+}
+
+User -> ConfigUI : Provide Input/Output Paths
+User -> CLIParser : Provide Input/Output Paths
+ConfigUI -> Script : Update Paths
+CLIParser -> Script : Update Paths
+Script -> Files : Read/Write Data
+@enduml

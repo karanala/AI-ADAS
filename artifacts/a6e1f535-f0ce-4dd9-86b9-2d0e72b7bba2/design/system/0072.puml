@@ -1,0 +1,46 @@
+@startuml
+title System Architecture: Isolated Execution Environments (SAR-0072)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Project User" as User
+actor "External Package Repository" as Repo
+
+package "System Boundary" {
+    
+    node "Execution Environment Manager" {
+        component [Project Isolation Controller] as Controller
+        component [Environment Provisioner] as Provisioner
+    }
+
+    package "Isolated Project Environments" {
+        component "Project A Environment" as EnvA
+        component "Project B Environment" as EnvB
+        component "Project N Environment" as EnvN
+    }
+
+    database "Package Registry" as Registry
+}
+
+User --> Controller : "Request Project Environment"
+Controller --> Provisioner : "Allocate Resources"
+Provisioner --> EnvA : "Initialize Python/Packages"
+Provisioner --> EnvB : "Initialize Python/Packages"
+Provisioner --> EnvN : "Initialize Python/Packages"
+
+EnvA ..> Registry : "Fetch Dependencies"
+EnvB ..> Registry : "Fetch Dependencies"
+EnvN ..> Registry : "Fetch Dependencies"
+
+note right of EnvA : Independent Python Versioning
+note right of EnvB : Independent Package Versioning
+
+Repo <.. Registry : "Source Data"
+
+legend
+  standalone
+  System Architecture for SAR-0072
+  Ensures independent execution environments for each project.
+endlegend
+@enduml

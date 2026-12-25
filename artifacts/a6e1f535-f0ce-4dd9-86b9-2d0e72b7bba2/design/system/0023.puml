@@ -1,0 +1,32 @@
+@startuml
+title System Architecture - SAR-0023
+
+== System Boundary ==
+node "System Boundary" {
+    [Positioning System] as System
+    
+    package "Internal Components" {
+        [GPS Data Handler] as GPSHandler
+        [Positioning Engine] as PosEngine
+    }
+}
+
+== External Actors ==
+actor "USB GPS Receiver" as GPS_Receiver <<Device>>
+actor "User Interface" as UI <<Actor>>
+
+== Interfaces ==
+GPS_Receiver <-> GPSHandler : "USB Data Stream"
+GPSHandler -> PosEngine : "Raw Positioning Data"
+PosEngine -> UI : "Positioning Data"
+
+== Interactions ==
+GPS_Receiver -> GPSHandler : Provide positioning data
+GPSHandler -> PosEngine : Process data
+PosEngine -> UI : Display data
+
+legend
+    System Boundary: Defined by SYS.3 System architecture
+    Requirement: SYS-01@G6/SYS-0023 (USB GPS Interface)
+endlegend
+@enduml

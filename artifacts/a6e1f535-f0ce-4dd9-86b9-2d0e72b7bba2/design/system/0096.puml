@@ -1,0 +1,24 @@
+@startuml
+title System Architecture - SAR-0096
+
+package "System Boundary" {
+    component "Speed Level Manager" as SLM
+    component "Data Schema Registry" as DSR
+    component "Identifier Generator" as IG
+    interface "ID_Schema_Interface" as ISI
+}
+
+actor "Operational Profile" as OP
+actor "System User" as SU
+
+OP -> SLM : "Define Speed Levels"
+SLM -> IG : "Request Unique ID"
+IG -> SLM : "Return Unique ID"
+SLM -> DSR : "Request Data Schema"
+DSR -> SLM : "Return Distinct Schema"
+SLM -> SU : "Provide Unique ID & Schema"
+
+IG -- ISI
+DSR -- ISI
+SLM -- ISI
+@enduml

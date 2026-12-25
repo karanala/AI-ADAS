@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Traffic Sign Classifier
+
+package "External Environment" {
+    actor "Data Source" as DS
+    component "GitHub Repository" as GH
+}
+
+package "System Boundary" {
+    component "Training Module" as TM
+    component "TensorRT Engine" as TE
+    component "Traffic Sign Classifier" as TSC
+    
+    interface "Source Code" as SC
+    interface "Model Weights" as MW
+}
+
+DS -> GH : Access Source Code
+GH -> SC : Provide Code (traffic-sign-classification-uff-tensorrt)
+SC -> TM : Input for Training
+TM -> TE : Optimize Model
+TE -> MW : Generate Optimized Weights
+MW -> TSC : Initialize Classifier
+TSC -> DS : Process Traffic Signs
+@enduml

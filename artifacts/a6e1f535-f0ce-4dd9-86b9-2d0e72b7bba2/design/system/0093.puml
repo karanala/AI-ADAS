@@ -1,0 +1,18 @@
+@startuml
+package "Traffic Sign Recognition System" {
+    actor "Traffic Sign" as TS
+    component "Input Handler" as IH
+    component "ResNet-18 Classifier" as RC
+    component "Output Manager" as OM
+    
+    interface "Sign Data" as SD
+    interface "Classification Result" as CR
+
+    TS -> SD : Provide Image
+    SD -> IH : Receive Data
+    IH -> RC : Process Frame
+    RC -> CR : Classify Sign
+    CR -> OM : Update Status
+    OM -> TS : Display Result
+}
+@enduml

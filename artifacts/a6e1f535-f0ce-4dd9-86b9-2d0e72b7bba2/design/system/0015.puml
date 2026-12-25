@@ -1,0 +1,22 @@
+@startuml
+title System Architecture - SAR-0015
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Camera" as Camera
+actor "Operator" as Operator
+
+package "System Boundary" {
+    node "Center Processing Computer" as CPC {
+        component [Image Processor] as Processor
+        component [Data Interface Controller] as Interface
+    }
+}
+
+Camera --> Interface : "Image Data (>= 30 fps)"
+Interface --> Processor : "Raw Data"
+Processor --> Operator : "Processed Images"
+
+note right of Interface : Requirement: SYS-01@G6/SYS-0015\nMinimum 30 fps over designated interface
+@enduml

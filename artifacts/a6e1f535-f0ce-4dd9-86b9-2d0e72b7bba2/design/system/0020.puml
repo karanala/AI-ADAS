@@ -1,0 +1,28 @@
+@startuml
+title System Architecture - SAR-0020
+
+== System Boundary ==
+node "System Boundary" {
+    [Visual Input System] as VIS
+    [USB Camera Interface] as UCI
+    [Processing Engine] as PE
+}
+
+== External Actors ==
+actor "Commercial USB Camera" as Camera <<External Device>>
+
+== Interfaces ==
+interface "USB Data Stream" as USB_Stream
+interface "Visual Data" as Visual_Data
+
+== Interactions ==
+Camera <-> USB_Stream : "Raw Video Feed"
+USB_Stream <-> UCI : "Data Transfer"
+UCI -> PE : "Visual Input Source"
+PE ..> VIS : "Process Data"
+
+legend
+    System Boundary: Visual Input System
+    Source: SYS-01@G6/SYS-0020
+endlegend
+@enduml

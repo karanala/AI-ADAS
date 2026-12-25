@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Safety Threshold Warning System (SAR-0017)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External Input Source" as Source
+actor "System Operator" as Operator
+
+package "System Boundary" {
+    component [Input Monitor] as Monitor
+    component [Safety Threshold Evaluator] as Evaluator
+    component [Notification Engine] as Notifier
+    
+    database "Safety Thresholds" as DB
+}
+
+Source -> Monitor : Input Data
+Monitor -> Evaluator : Raw Input
+Evaluator -> DB : Retrieve Thresholds
+Evaluator -> Notifier : Trigger Warning (if exceeded)
+Notifier -> Operator : Warning Notification (within 500ms)
+
+note right of Notifier : Requirement: < 500ms latency
+@enduml

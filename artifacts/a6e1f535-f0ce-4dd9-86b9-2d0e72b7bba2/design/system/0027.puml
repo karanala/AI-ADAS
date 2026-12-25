@@ -1,0 +1,29 @@
+@startuml
+title System Architecture: CAN Bus Network Socket Interface (SAR-0027)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External System" as ExternalSystem
+actor "Linux OS Kernel" as Kernel
+
+package "System Boundary" {
+    component "Network Socket Interface" as SocketInterface <<Interface>>
+    component "CAN Bus Data Handler" as DataHandler
+    component "Linux Standard Adapter" as LinuxAdapter
+}
+
+note right of SocketInterface : Compatible with Linux standard
+note right of DataHandler : Processes CAN bus data transmission
+
+ExternalSystem <-> SocketInterface : Sends/Receives Data
+SocketInterface <-> LinuxAdapter : Protocol Mapping
+LinuxAdapter <-> DataHandler : Data Processing
+DataHandler <-> Kernel : System Calls
+
+legend
+  System Boundary:
+  - Network Socket Interface (Linux Standard)
+  - CAN Bus Data Handler
+endlegend
+@enduml

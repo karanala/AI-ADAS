@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - SAR-0014
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Project Input Source" as Actor
+participant "Center Processing Computer" as CPC
+
+node "System Boundary" {
+    component "Input Processor" as IP
+    component "Processing Engine" as PE
+    component "Latency Controller" as LC
+    
+    IP -> PE : Process Input
+    PE -> LC : Validate Latency (< 500ms)
+}
+
+Actor -> IP : Provide Project Inputs
+IP -> PE : Forward Data
+PE -> LC : Request Processing
+LC -> PE : Confirm Processing
+
+note right of PE : Requirement: \nLatency < 500ms
+@enduml

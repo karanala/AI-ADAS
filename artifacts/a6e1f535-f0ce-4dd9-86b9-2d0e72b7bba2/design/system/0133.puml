@@ -1,0 +1,17 @@
+@startuml
+title System Architecture - SAR-0133
+
+package "System Boundary" {
+    actor "User" as User
+    component "Environment Manager" as EM
+    component "Conda Engine" as CE
+    database "File System" as FS
+}
+
+User -> EM : Request Environment Creation\n(Name, Directory)
+EM -> CE : Initialize Environment
+CE -> FS : Create Directory
+CE -> FS : Install Packages
+CE -> EM : Confirmation
+EM -> User : Success Notification
+@enduml

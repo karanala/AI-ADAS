@@ -1,0 +1,20 @@
+@startuml
+title System Architecture: Lane Departure Warning (SAR-0160)
+
+package "System Boundary" {
+    component "Lane Detection Module" as LDM
+    component "Warning Signal Processor" as WSP
+    interface "Input Signal" as IS
+    interface "Warning Output" as WO
+}
+
+actor "Environment/Road" as Env
+actor "Driver Interface" as Driver
+
+Env -> LDM : Lane Boundary Crossing
+LDM -> WSP : Detection Data
+WSP -> WO : Warning Signal (Latency < 100ms)
+WO -> Driver : Visual/Auditory Alert
+
+note right of WSP : Requirement: < 100ms latency
+@enduml

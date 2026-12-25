@@ -1,0 +1,31 @@
+@startuml
+title System Architecture: Vehicle Speed Data Access (SAR-0038)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle" as Vehicle
+actor "Operator" as Operator
+
+package "System Boundary" {
+    component "Vehicle Data Interface" as VDI {
+        component "CAN Bus Listener" as CAN_Listener
+        component "Speed Data Processor" as Speed_Processor
+        component "Data Output Handler" as Output_Handler
+    }
+}
+
+database "Vehicle Data" as DB
+
+== Interactions ==
+
+Vehicle -> CAN_Listener : Broadcasts CAN frames
+CAN_Listener -> Speed_Processor : Raw CAN Data
+Speed_Processor -> DB : Update Speed State
+
+Operator -> Output_Handler : Executes `candump` command
+Output_Handler -> Speed_Processor : Request Speed Data
+Speed_Processor -> Output_Handler : Provide Speed Data
+Output_Handler -> Operator : Display Speed Data
+
+@enduml

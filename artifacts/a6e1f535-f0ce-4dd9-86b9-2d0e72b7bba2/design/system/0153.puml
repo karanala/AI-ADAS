@@ -1,0 +1,21 @@
+@startuml
+title System Architecture: Line Partitioning System
+
+actor "System Operator" as Op
+package "System Boundary" {
+    component "Input Source" as IS
+    component "Partitioning Engine" as PE
+    component "Group Manager" as GM
+    component "Union-Find Forest" as UFF
+    database "Data Store" as DS
+}
+
+Op -> IS : Provide Line Data
+IS -> PE : Send Line Set
+PE -> GM : Request Grouping
+GM -> UFF : Execute Union-Find Algorithm
+UFF -> GM : Return Disjoint Sets
+GM -> DS : Store Partitioned Groups
+DS -> PE : Confirm Storage
+PE -> Op : Display Grouping Results
+@enduml

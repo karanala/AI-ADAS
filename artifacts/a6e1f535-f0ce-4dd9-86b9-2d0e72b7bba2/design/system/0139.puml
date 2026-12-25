@@ -1,0 +1,23 @@
+@startuml
+title System Architecture - SAR-0139
+
+package "System Boundary" {
+    component "Training Engine" as TE
+    component "Model Trainer" as MT
+    component "Data Store" as DS
+    
+    interface "Train Script" as TS
+    
+    TE -> TS : executes
+    TS -> MT : invokes
+    MT -> DS : fetches data
+}
+
+actor "User" as U
+actor "Training Data" as TD
+
+U -> TS : triggers training
+TD -> MT : provides input
+
+note right of MT : model/train.py
+@enduml

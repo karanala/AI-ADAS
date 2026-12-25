@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: CAN-to-USB Acquisition (SAR-0011)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External CAN Bus" as ExternalBus <<System Boundary>>
+actor "Host Computer" as HostSystem <<Actor>>
+
+package "System Boundary" {
+    node "Physical Interface" {
+        component [CAN-to-USB Adapter] as Adapter
+    }
+
+    node "Software Layer" {
+        component [Signal Acquisition Module] as AcquisitionModule
+        component [Data Processing Layer] as ProcessingLayer
+    }
+}
+
+ExternalBus <-> Adapter : "Physical CAN Signals"
+Adapter -> AcquisitionModule : "USB Data Stream"
+AcquisitionModule -> ProcessingLayer : "Parsed CAN Signals"
+ProcessingLayer -> HostSystem : "System Data"
+
+legend
+  System Boundary: SAR-0011
+  Requirement: SYS-01@G6/SYS-0011 (CAN-to-USB Acquisition)
+endlegend
+@enduml

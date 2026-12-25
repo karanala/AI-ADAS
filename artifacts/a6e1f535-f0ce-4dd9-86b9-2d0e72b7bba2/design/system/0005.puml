@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: Over-speed Warning System (SAR-0005)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+package "System Boundary: Vehicle Speed Monitoring" {
+    
+    component [Speed Sensor] as Sensor
+    component [Speed Controller] as Controller
+    component [Warning System] as WarningSystem
+    component [Alert Interface] as AlertUI
+    
+    database "Speed Limit Configuration" as Config
+}
+
+actor "Driver" as Driver
+actor "Vehicle Environment" as Environment
+
+== Interactions ==
+
+Environment -> Sensor : Provides Velocity Data
+Sensor -> Controller : Sends Current Velocity
+Config -> Controller : Provides Set Speed Limit
+
+note right of Controller
+  Logic:
+  If Velocity > (Set Speed * 1.10)
+  then Trigger Warning
+end note
+
+Controller -> WarningSystem : Trigger Over-speed Alert
+WarningSystem -> AlertUI : Update Display
+AlertUI -> Driver : Visual/Audible Warning
+
+@enduml

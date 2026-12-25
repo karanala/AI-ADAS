@@ -1,0 +1,32 @@
+@startuml
+title System Architecture: GPS Module Configuration & Initialization
+
+== System Boundary ==
+node "GPS Configuration System" {
+    [Configuration Guide Component] as CG_Comp
+    [GPS Module Interface] as GPS_Interface
+    [Initialization Logic] as Init_Logic
+}
+}
+
+== Actors ==
+actor "User/Technician" as User
+actor "GPS Module" as GPS_Hardware
+
+== Interactions ==
+User -> CG_Comp : Request Configuration Guide
+CG_Comp -> User : Provide Step-by-Step Instructions
+User -> GPS_Hardware : Perform Physical Installation
+GPS_Hardware -> Init_Logic : Provide Status/Signal
+Init_Logic -> CG_Comp : Update Initialization Status
+CG_Comp -> User : Display Initialization Progress
+
+== Interfaces ==
+CG_Comp .. GPS_Interface : "Data Exchange"
+GPS_Interface .. GPS_Hardware : "Hardware Connection"
+
+legend
+  Requirement: SYS-01@G6/SYS-0012
+  Description: The system shall provide a step-by-step configuration guide for GPS module installation and initialization.
+endlegend
+@enduml

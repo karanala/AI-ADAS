@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Model Conversion (SAR-0111)
+
+package "System Boundary" {
+    component "File Input Handler" as FIH
+    component "Conversion Engine" as CE
+    component "Output Manager" as OM
+    
+    interface "H5_Input" as I1
+    interface "PB_Output" as I2
+}
+
+actor "User" as User
+actor "Storage System" as Storage
+
+FIH --> I1 : "Provide .h5 file"
+CE --> FIH : "Request data"
+CE --> OM : "Send converted data"
+OM --> I2 : "Write .pb file"
+
+User -> FIH : "Upload .h5"
+FIH -> CE : "Process Request"
+CE -> Storage : "Write .pb"
+Storage -> OM : "Confirm Save"
+
+note right of CE : "Convert .h5 to .pb\nwithin specified time"
+@enduml

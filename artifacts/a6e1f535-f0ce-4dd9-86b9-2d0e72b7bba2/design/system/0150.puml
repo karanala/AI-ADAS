@@ -1,0 +1,26 @@
+@startuml
+title System Architecture - SAR-0150
+
+package "System Boundary" {
+    component "Intersection Analyzer" as IA
+    component "Projection Engine" as PE
+    component "Data Store" as DS
+    
+    interface "Location Data" as LD
+    interface "Density Map" as DM
+}
+
+actor "System Operator" as User
+actor "Geospatial Source" as Source
+
+Source -> LD : Provide Location Data
+User -> IA : Request Density Analysis
+IA -> DS : Query Points
+DS -> IA : Return Points
+IA -> PE : Process Area (A)
+PE -> IA : Project High Density Lines
+IA -> User : Display Density Lines
+IA -> DM : Update Map
+
+note right of IA : Identifies and projects\nlocations with highest\nintersection point density
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+title System Architecture: USB Camera Connection (SAR-0043)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "USB Camera" as Camera <<Device>>
+
+package "System Boundary" {
+    node "Jetson Nano Board" {
+        component [USB Port] as USB_Port
+        component [USB Controller] as USB_Controller
+        component [Image Processing Module] as Image_Module
+    }
+}
+
+User -> USB_Port : Connects Camera
+Camera <-> USB_Port : Data Stream (USB Protocol)
+USB_Port -> USB_Controller : Forward Data
+USB_Controller -> Image_Module : Provide Raw Frames
+Image_Module -> User : Display/Process Output
+
+legend
+  Description:
+  The system supports the connection of a USB camera 
+  to the Jetson Nano board via a standard USB port.
+endlegend
+@enduml

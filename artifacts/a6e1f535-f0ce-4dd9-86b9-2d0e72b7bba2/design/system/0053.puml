@@ -1,0 +1,32 @@
+@startuml
+title System Architecture - SAR-0053
+
+== System Boundary ==
+node "System Boundary" {
+    [User Interface] as UI
+    [Parameter Processor] as Processor
+}
+
+== External Actors ==
+actor "User" as User
+
+== Interfaces ==
+interface "Input Interface" as InputInt
+interface "Processing Interface" as ProcInt
+
+== Interactions ==
+User -> UI : Provide Parameters (L1, L2, W1, W2)
+UI -> Processor : Forward Parameters
+Processor -> Processor : Process Parameters
+Processor -> UI : Display Results
+
+== Component Relationships ==
+UI -- InputInt
+Processor -- ProcInt
+UI .. Processor : "Sends Data"
+
+legend
+  System Architecture for SAR-0053
+  Source: SYS-01@G6/SYS-0053
+endlegend
+@enduml

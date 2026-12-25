@@ -1,0 +1,32 @@
+@startuml
+title System Architecture: Object Detection (SAR-0068)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Sensor Input" as Sensor
+actor "System User" as User
+
+package "System Boundary" {
+    component [Object Detection Engine] as DetectionEngine
+    component [Representation Manager] as RepresentationManager
+    
+    note right of DetectionEngine
+      Requirement: Detect objects 
+      using center-point 
+      representation (No anchor boxes).
+    end note
+}
+
+Sensor -> DetectionEngine : Raw Data Stream
+DetectionEngine -> RepresentationManager : Processed Data
+RepresentationManager -> DetectionEngine : Center-Point Representation
+DetectionEngine -> User : Detected Objects
+
+legend
+  Description:
+  The system architecture ensures that object detection 
+  is performed exclusively via center-point 
+  representations, omitting anchor box logic.
+endlegend
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title System Architecture: Configuration Management
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Interface" as ConfigUI
+    component "File Handler" as FileHandler
+    component "Configuration File" as ConfigFile
+    
+    component "Config File" as ConfigFile_Ref
+    note right of ConfigFile_Ref : src/configs/config_lane_detection.h
+}
+
+User -> ConfigUI : Update UFF Model Path
+ConfigUI -> FileHandler : Request Path Update
+FileHandler -> ConfigFile : Write Update
+ConfigFile ..> ConfigFile_Ref : Represents
+FileHandler -> ConfigUI : Confirm Success
+@enduml

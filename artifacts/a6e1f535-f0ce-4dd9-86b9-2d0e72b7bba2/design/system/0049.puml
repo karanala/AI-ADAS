@@ -1,0 +1,31 @@
+@startuml
+title System Architecture - SAR-0049
+
+package "System Boundary" {
+    [Measurement System] as MS
+    
+    component [Distance Measurement Module] as DMM
+    component [Data Processing Unit] as DPU
+    
+    DMM --> DPU : Measurement Data
+}
+
+actor "External Environment" as Env
+actor "System Operator" as Operator
+
+Env -> DMM : Physical Stimuli
+DMM -> DMM : Measure W1
+DMM -> DMM : Measure W2
+DMM -> DMM : Measure L1
+DMM -> DMM : Measure L2
+DMM -> DPU : Processed Distances
+DPU -> Operator : Display/Output
+
+legend
+  System shall measure distances:
+  - W1
+  - W2
+  - L1
+  - L2
+endlegend
+@enduml

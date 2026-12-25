@@ -1,0 +1,27 @@
+@startuml
+title System Architecture - SAR-0010
+
+== System Boundary ==
+node "System Boundary" {
+    [Position Processing System] as PPS
+    [GPS Interface Manager] as GIM
+}
+
+== External Actors ==
+actor "GPS Module" as GPS_Module <<External Device>>
+
+== Interfaces ==
+interface "Position Signal Interface" as PSI
+
+== Interactions ==
+GPS_Module <-> PSI : "Position Signals"
+PSI <-> GIM : "Raw Data"
+GIM -> PPS : "Processed Position Data"
+
+legend
+  System Boundary: Represents the scope of the system.
+  Actors: External entities interacting with the system.
+  Components: Internal functional units.
+  Interactions: Data flow between GPS Module and System.
+endlegend
+@enduml

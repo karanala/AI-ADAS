@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Lane Line Filter
+
+package "System Boundary" {
+    component "Data Input" as DI
+    component "Filter Engine" as FE
+    component "Filtered Dataset" as FD
+    
+    interface "Mapillary Vista Data" as MVD
+    interface "Lane Line Class" as LLC
+}
+
+actor "Data Source" as DS
+actor "Data Consumer" as DC
+
+DS -> MVD : Provide Raw Labels
+MVD -> DI : Input Data
+DI -> FE : Send Dataset
+FE -> FE : Filter (Lane Line Class)
+FE -> FD : Store Filtered Data
+FD -> LLC : Output Result
+LLC -> DC : Provide Filtered Data
+
+note right of FE : Filter logic for \nLane Line Class
+@enduml

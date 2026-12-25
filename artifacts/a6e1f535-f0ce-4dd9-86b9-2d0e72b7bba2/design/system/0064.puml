@@ -1,0 +1,24 @@
+@startuml
+title System Architecture: CenterNet-based Object Detection (SAR-0064)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Source" as Source
+actor "System User" as User
+
+package "System Boundary" {
+    component [Object Detection Module] as ODM {
+        component [CenterNet Architecture] as CenterNet
+        component [Input Processor] as InputProc
+        component [Output Formatter] as OutputForm
+    }
+}
+
+Source -> InputProc : Provide Raw Data
+InputProc -> CenterNet : Processed Input
+CenterNet -> OutputForm : Detection Results (Heatmaps/Points)
+OutputForm -> User : Display Detected Objects
+
+note right of CenterNet : Implements CenterNet-based \nneural network architecture
+@enduml

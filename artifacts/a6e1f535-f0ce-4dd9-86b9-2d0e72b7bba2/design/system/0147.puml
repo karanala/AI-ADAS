@@ -1,0 +1,22 @@
+@startuml
+title System Architecture: Hough Transform Mapping
+
+package "System Boundary" {
+    component "Point Space (A)" as PS_A
+    component "Sinusoid Space (B)" as SS_B
+    component "Hough Transform Engine" as HT_Engine
+    
+    interface "Mapping Interface" as MI
+}
+
+actor "Data Source" as DS
+actor "Data Consumer" as DC
+
+DS -> PS_A : Provide Points
+PS_A -> HT_Engine : Input Data
+HT_Engine -> MI : Process Mapping
+MI -> SS_B : Map to Unique Sinusoid
+SS_B -> DC : Output Results
+
+note right of HT_Engine : 100% Correspondence Rate
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Camera Calibration Interface (SAR-0052)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as user
+
+package "System Boundary" {
+    component [Setup Button] as setup_btn
+    component [System Controller] as controller
+    component [Camera Calibration Interface] as calibration_ui
+    
+    database "System Requirements" as requirements {
+        note right of requirements : Requirement: Launch within 2 seconds
+    }
+}
+
+user -> setup_btn : Click
+setup_btn -> controller : Trigger Setup Action
+controller -> calibration_ui : Launch Interface
+calibration_ui --> user : Display Calibration UI
+
+note bottom of controller : Response time < 2 seconds
+@enduml

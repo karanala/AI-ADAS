@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Socket CAN Simulation Interface (STK-0025)
+
+skinparam actorStyle awesome
+skinparam componentStyle uml2
+
+actor "External Vehicle Bus" as ExternalBus <<System Boundary>>
+actor "Test Environment" as TestEnv
+
+package "System Boundary" {
+    component "Socket CAN Simulation Interface" as CANInterface <<Component>>
+    component "Internal System Logic" as InternalLogic <<Component>>
+    
+    database "Simulated Bus Data" as BusData
+}
+
+note right of CANInterface : Emulates vehicle bus communication without physical CAN hardware.
+
+ExternalBus <-> CANInterface : Socket CAN Protocol
+CANInterface <-> InternalLogic : Data Exchange
+InternalLogic <-> BusData : State Persistence
+
+TestEnv -> CANInterface : Trigger Simulation
+CANInterface -> InternalLogic : Process Frames
+InternalLogic -> CANInterface : Send Responses
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+package "System Boundary" {
+    component "Training Set" as TS
+    component "Validation Set" as VS
+    component "Data Merger" as DM
+    database "Unified Dataset" as UD
+}
+
+actor "Data Source" as DS
+actor "Data Consumer" as DC
+
+DS -> TS : Provide Training Data
+DS -> VS : Provide Validation Data
+TS -> DM : Input Data
+VS -> DM : Input Data
+DM -> UD : Merge and Store
+UD -> DC : Provide Unified Data
+@enduml

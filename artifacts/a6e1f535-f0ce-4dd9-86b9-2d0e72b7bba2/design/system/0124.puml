@@ -1,0 +1,19 @@
+@startuml
+title System Architecture - SAR-0124
+
+package "System Boundary" {
+    component "ResNet-18 Backbone" as backbone #LightBlue
+    component "Backbone Replacement Module" as replacement_module
+    interface "Feature Extraction" as feat_int
+}
+
+actor "Data Source" as source
+actor "System Controller" as controller
+
+source -> feat_int : Input Data
+feat_int -> backbone : Process
+backbone -> replacement_module : Feature Map
+replacement_module -> controller : Processed Output
+controller -> backbone : Configuration
+}
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+title System Architecture: Hardware Configuration Detection and Engine Rebuild (SAR-0084)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Hardware Environment" as Hardware
+actor "System Administrator" as Admin
+
+package "System Boundary" {
+    
+    component [Hardware Monitor] as Monitor
+    component [Configuration Manager] as ConfigMgr
+    component [Inference Engine] as InferenceEngine
+    component [Rebuild Service] as RebuildService
+    
+    database "System Configuration" as ConfigDB
+}
+
+note right of Monitor : Detects hardware changes
+note right of RebuildService : Ensures inference compatibility
+
+Hardware <-> Monitor : Hardware State Change
+Monitor -> ConfigMgr : Notify Configuration Change
+ConfigMgr -> ConfigDB : Update Configuration State
+ConfigMgr -> RebuildService : Trigger Engine Rebuild
+RebuildService -> InferenceEngine : Rebuild/Update Engine
+RebuildService --> ConfigMgr : Rebuild Completion Status
+ConfigMgr --> Monitor : Acknowledge Update
+
+note bottom of RebuildService : Requirement: Completion within 300 seconds
+@enduml

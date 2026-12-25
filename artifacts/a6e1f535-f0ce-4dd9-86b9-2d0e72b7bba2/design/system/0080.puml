@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: PyTorch to ONNX Conversion (SAR-0080)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "PyTorch Model Source" as SourceModel
+
+package "System Boundary" {
+    component "Conversion Engine" as ConversionEngine {
+        component "PyTorch ONNX Module" as ONNXModule
+        component "Model Converter" as Converter
+    }
+    
+    database "Model Repository" as Repository
+}
+
+node "External Environment" {
+    component "ONNX Runtime" as ONNXRuntime
+}
+
+User -> Converter : Provide PyTorch Model
+Converter -> ONNXModule : Invoke Conversion
+ONNXModule -> SourceModel : Read Model Weights/Architecture
+ONNXModule -> Converter : Return ONNX Representation
+Converter -> Repository : Save converted model
+Repository -> ONNXRuntime : Provide model for inference
+
+legend
+  System Boundary: Conversion Engine
+  Actor: User
+  Source: PyTorch Model
+endlegend
+
+@enduml

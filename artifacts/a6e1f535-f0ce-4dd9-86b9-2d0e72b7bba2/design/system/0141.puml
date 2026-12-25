@@ -1,0 +1,21 @@
+@startuml
+title System Architecture: Configuration Management (SAR-0141)
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Interface" as ConfigUI
+    component "Configuration File" as ConfigFile
+    component "Conversion Script" as ConvertScript
+    
+    database "File System" as FS
+}
+
+User -> ConfigUI : "Update Paths"
+ConfigUI -> ConfigFile : "Write Paths"
+ConvertScript -> ConfigFile : "Read Paths"
+ConvertScript -> FS : "Access Directories"
+
+note right of ConfigFile : "Input/Output Paths"
+note right of ConvertScript : "convert_h5_to_pb.py"
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: File Verification and Loading (SAR-0059)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "System Operator" as Operator
+actor "File System" as FS
+
+package "System Boundary" {
+    component [Initialization Manager] as InitManager
+    component [Configuration Loader] as ConfigLoader
+    database "Data Storage" {
+        file "data/camera_calib.txt" as CalibFile
+    }
+}
+
+note right of InitManager : Triggered on System Startup
+
+Operator -> InitManager : Start Initialization
+InitManager -> ConfigLoader : Request Calibration Data
+
+ConfigLoader -> CalibFile : Verify Existence & Integrity
+CalibFile --> ConfigLoader : Status & Content
+
+ConfigLoader -> InitManager : Return Validated Data
+InitManager -> ConfigLoader : Load into Memory
+
+note bottom of ConfigLoader : Validates data/camera_calib.txt
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+title System Architecture: Object Detection Configuration Update
+
+package "System Boundary" {
+    actor "System Administrator" as Admin
+    
+    component "Configuration Manager" as ConfigMgr
+    component "File System Interface" as FSInterface
+    component "Configuration File" as ConfigFile
+    component "Object Detection Module" as ODModule
+    component "Model Loader" as ModelLoader
+}
+
+Admin -> ConfigMgr : Update File Path
+ConfigMgr -> FSInterface : Write Path Update
+FSInterface -> ConfigFile : Update Entry
+ConfigMgr -> ModelLoader : Notify Configuration Change
+ModelLoader -> ODModule : Reload Model
+@enduml

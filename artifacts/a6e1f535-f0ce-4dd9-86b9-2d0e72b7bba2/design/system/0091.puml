@@ -1,0 +1,22 @@
+@startuml
+title System Architecture - SAR-0091
+
+package "External Environment" {
+    actor "User" as User
+    component "External Repository" as Repo
+}
+
+package "System Boundary" {
+    component "Conversion Interface" as Interface
+    component "Conversion Processor" as Processor
+    database "Repository Data" as DataStore
+}
+
+User -> Interface : Initiate Conversion
+Interface -> Processor : Execute Conversion
+Processor -> DataStore : Access Repository Data
+DataStore -> Processor : Provide Data
+Processor -> Interface : Return Result
+Interface -> User : Display Conversion Output
+Repo ..> DataStore : Source Data
+@enduml

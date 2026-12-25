@@ -1,0 +1,24 @@
+@startuml
+title System Architecture: Lane Line Segmentation
+
+package "External Environment" {
+    actor "Repository" as Repo <<External>>
+}
+
+package "System Boundary" {
+    component "Model Manager" as MM
+    component "Inference Engine" as IE
+    component "Segmentation Task" as ST
+    
+    interface "Model Weights" as MW
+    interface "Segmented Output" as SO
+}
+
+Repo -> MW : "Fetch Weights"
+MM -> MW : "Load Model"
+MM -> IE : "Initialize TensorRT"
+ST -> IE : "Execute Segmentation"
+IE -> SO : "Process Lane Lines"
+
+note right of IE : Uses unet-uff-tensorrt
+@enduml

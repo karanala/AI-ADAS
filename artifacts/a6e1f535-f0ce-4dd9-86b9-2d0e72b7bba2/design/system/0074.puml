@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: Configuration Interface (SAR-0074)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "CenterNet Documentation" as DocSource <<System>>
+
+package "System Boundary" {
+    component [Configuration Interface] as ConfigInterface
+    component [Installation Manager] as InstallManager
+    component [PyTorch Environment] as PyTorchEnv
+    
+    database "System Configuration" as ConfigDB
+}
+
+User -> ConfigInterface : Access Configuration Interface
+ConfigInterface -> InstallManager : Request Installation
+InstallManager -> DocSource : Validate Specifications
+InstallManager -> PyTorchEnv : Execute Installation
+InstallManager -> ConfigDB : Update Status
+
+note right of ConfigInterface
+  Supports installation 
+  per CenterNet 
+  specifications
+end note
+
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title System Architecture - SAR-0069
+
+== System Boundary ==
+node "System Boundary" {
+    component [Object Detector] as Detector
+    component [Training Module] as Trainer
+    database "Training Data" as DataStore
+}
+
+== External Entities ==
+actor "CenterNet Authors" as Authors
+actor "System Operator" as Operator
+
+== External Resources ==
+node "External Repository" as Repository {
+    [Official CenterNet Repository] as Repo
+}
+
+== Interactions ==
+Repository <.. Trainer : "Fetch Training Data"
+Trainer ..> Detector : "Train Model"
+Operator ..> Trainer : "Initiate Training"
+Detector ..> DataStore : "Store Weights"
+
+legend
+    The system utilizes the official repository 
+    provided by CenterNet's authors for the 
+    training of the object detector.
+endlegend
+@enduml

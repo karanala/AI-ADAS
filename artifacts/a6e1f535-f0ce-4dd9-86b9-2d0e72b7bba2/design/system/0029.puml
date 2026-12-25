@@ -1,0 +1,31 @@
+@startuml
+title System Architecture: CANtact Device (SAR-0029)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle" as Vehicle
+actor "User/External System" as ExternalSystem
+
+package "System Boundary: CANtact Device" {
+    
+    component [CAN Communication Interface] as CAN_Interface
+    component [Message Processor] as Message_Processor
+    component [Data Handler] as Data_Handler
+
+    note right of Message_Processor
+      Requirement: < 10ms latency
+      from receipt to completion
+    end note
+}
+
+Vehicle <-> CAN_Interface : CAN Messages
+CAN_Interface -> Message_Processor : Raw Data
+Message_Processor -> Data_Handler : Processed Data
+Data_Handler -> ExternalSystem : Output Data
+
+legend right
+  System Boundary: CANtact Device
+  Requirement: SYS-01@G6/SYS-0029
+endlegend
+@enduml

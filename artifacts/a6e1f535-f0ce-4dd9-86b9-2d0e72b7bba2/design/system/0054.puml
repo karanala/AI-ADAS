@@ -1,0 +1,27 @@
+@startuml
+title System Architecture - SAR-0054
+
+== System Boundary ==
+node "System Boundary" {
+    [User Interface] as UI
+    [Selection Manager] as SM
+    [Photo Capture Module] as PCM
+}
+
+== Actors ==
+actor "User" as User
+
+== Interactions ==
+User -> UI : Click "Retake photo" button
+UI -> SM : Request point selection
+SM -> PCM : Initialize selection
+PCM -> User : Display selection interface
+User -> UI : Select 4 points
+UI -> SM : Submit selections
+SM -> PCM : Validate 4 points
+PCM -> UI : Confirm selection
+
+== Interfaces ==
+UI <-> SM : Selection Request/Response
+SM <-> PCM : Selection Data
+@enduml

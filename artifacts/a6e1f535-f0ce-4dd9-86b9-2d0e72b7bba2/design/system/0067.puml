@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: Object Analysis (SAR-0067)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Sensor Input" as Sensor
+actor "User Interface" as UI
+
+package "System Boundary" {
+    component [Detection Engine] as DetectionEngine
+    component [Center Identification Module] as CenterModule
+    component [Regression Analysis Module] as RegressionModule
+    
+    database "Object Property Store" as PropertyStore
+}
+
+Sensor -> DetectionEngine : Raw Data Stream
+DetectionEngine -> CenterModule : Detected Object Data
+
+note right of CenterModule
+  Identifies center of object
+end note
+
+CenterModule -> RegressionModule : Identified Center & Properties
+RegressionModule -> PropertyStore : Perform Regression Analysis
+
+note right of RegressionModule
+  Constraint: < 100ms 
+  upon detection
+end note
+
+RegressionModule -> UI : Analysis Results
+UI -> User : Display Data
+
+@enduml

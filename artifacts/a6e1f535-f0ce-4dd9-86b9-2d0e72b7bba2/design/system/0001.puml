@@ -1,0 +1,31 @@
+@startuml
+title System Architecture: Advanced Driver Assistance System (ADAS)
+
+package "System Boundary" {
+    [ADAS Prototype] as ADAS_System
+    
+    node "Perception Layer" {
+        [Hazard Identification Module] as Hazard_ID
+        [Alerting Mechanism] as Alert_System
+    }
+    
+    node "Data Processing" {
+        [Sensor Data Processor] as Sensor_Proc
+    }
+}
+
+actor "Driver" as Driver
+actor "Vehicle Sensors" as Sensors
+
+== Interactions ==
+
+Sensors -> Sensor_Proc : Raw Data Stream
+Sensor_Proc -> Hazard_ID : Processed Data
+Hazard_ID -> Alert_System : Hazard Detected Signal
+Alert_System -> Driver : Visual/Auditory Alert
+
+== Component Interfaces ==
+
+Hazard_ID -down-> Alert_System : Alert Trigger
+Sensor_Proc -right-> Hazard_ID : Feature Extraction
+@enduml

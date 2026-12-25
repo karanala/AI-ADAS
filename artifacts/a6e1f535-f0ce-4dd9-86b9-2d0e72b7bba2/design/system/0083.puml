@@ -1,0 +1,33 @@
+@startuml
+title System Architecture: Hardware Detection & TensorRT Verification (SAR-0083)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Hardware Environment" as Hardware
+actor "TensorRT Engine" as Engine
+
+package "System Boundary" {
+    component [Hardware Detection Module] as HDM
+    component [Compatibility Validator] as CV
+    component [Initialization Manager] as IM
+    
+    database "System Configuration" as Config
+}
+
+note right of HDM : Detects hardware architecture
+note right of CV : Verifies TensorRT compatibility
+note right of IM : Handles system startup
+
+Hardware -> HDM : Provide Hardware Specs
+HDM -> CV : Pass Architecture Data
+CV -> Engine : Query Compatibility
+Engine -> CV : Return Compatibility Status
+CV -> IM : Validation Result
+IM -> Config : Update Initialization State
+
+== Interaction Flow ==
+HDM -> CV : Validate Architecture
+CV -> IM : Trigger Initialization
+IM -> Config : Execute Startup
+@enduml

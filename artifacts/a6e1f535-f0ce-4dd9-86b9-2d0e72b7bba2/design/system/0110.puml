@@ -1,0 +1,22 @@
+@startuml
+title System Architecture: Configuration Interface (SAR-0110)
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Interface" as ConfigUI
+    component "Command Line Argument Parser" as CLIParser
+    component "convert_pb_to_uff.py" as ConverterScript
+    database "Configuration Store" as ConfigStore
+    
+    interface "Path Update Interface" as PathInterface
+}
+
+User -> ConfigUI : Provide Input/Output Paths
+ConfigUI -> CLIParser : Pass Arguments
+CLIParser -> ConfigStore : Update Directory Paths
+ConfigStore -> ConverterScript : Provide Paths
+ConverterScript -> ConfigStore : Request Paths
+
+note right of ConfigUI : Supports Config Interface & CLI Args
+@enduml

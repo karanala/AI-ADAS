@@ -1,0 +1,33 @@
+@startuml
+title System Architecture - SAR-0032 (CAN Bus Isolation)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "System Boundary" {
+    component [System Software] as System
+    component "Communication Layer" as CommLayer
+    component "Functional Interfaces" as FuncInterfaces
+}
+}
+
+== External Actors ==
+actor "Vehicle CAN Bus" as CANBus <<External System>>
+actor "External Entities" as ExternalActors
+
+== Interactions ==
+note right of System : Requirement SAR-0032: \nNo functional interface or \nprotocol shall establish \nphysical or logical \nconnection to CAN bus.
+
+ExternalActors --> FuncInterfaces : Data Exchange
+FuncInterfaces --> CommLayer : Internal Communication
+CommLayer ..> System : Processing
+
+System -[hidden]- CANBus : "No Connection Allowed"
+
+legend
+  No communication path exists between 
+  System and Vehicle CAN Bus.
+endlegend
+
+@enduml

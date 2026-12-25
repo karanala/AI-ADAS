@@ -1,0 +1,21 @@
+@startuml
+package "Lane Detection System" {
+    component "Lane Detection Module" as LDM
+    component "Image Processor" as IP
+    component "Accuracy Validator" as AV
+}
+
+actor "Environment" as Env
+actor "System Controller" as SC
+
+interface "Raw Video Feed" as Feed
+interface "Detection Results" as Results
+
+Env -> Feed : "Provide Lane Lines"
+Feed -> IP : "Stream Data"
+IP -> LDM : "Process Frames"
+LDM -> AV : "Validate Accuracy"
+AV -> Results : "Verify >95% Accuracy"
+Results -> SC : "Report Detection"
+}
+@enduml

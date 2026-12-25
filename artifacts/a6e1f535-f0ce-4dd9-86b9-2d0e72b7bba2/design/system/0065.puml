@@ -1,0 +1,29 @@
+@startuml
+title System Architecture: Traffic Sign Classification (SAR-0065)
+
+package "System Boundary" {
+    [Traffic Sign Classifier] as Classifier
+    
+    node "ResNet-18 Architecture" {
+        [Feature Extractor] as FeatureExtractor
+        [Classification Head] as ClassHead
+    }
+    
+    component "Input Processor" as InputProc
+    component "Output Formatter" as OutputForm
+}
+
+actor "Traffic Camera" as Camera
+actor "Traffic Management System" as TMS
+
+Control "Image Stream" as Stream
+Control "Classification Result" as Result
+
+Camera --> InputProc : Provides Image Data
+InputProc --> FeatureExtractor : Pre-processed Image
+FeatureExtractor --> ClassHead : Feature Map
+ClassHead --> OutputForm : Class Probabilities
+OutputForm --> TMS : Classification Result
+
+note right of Classifier : Implements ResNet-18\nfor traffic sign classification
+@enduml

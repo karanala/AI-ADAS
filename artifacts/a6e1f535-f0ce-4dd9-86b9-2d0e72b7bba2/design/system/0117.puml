@@ -1,0 +1,22 @@
+@startuml
+package "Lane Detection System" {
+    component "Lane Detection Module" as LDM
+    component "Sensor Input" as SI
+    component "Alert System" as AS
+}
+
+actor "Environment" as ENV
+actor "Driver" as DRV
+
+interface "Detection Data" as ID
+interface "Alert Signal" as IS
+
+ENV -> SI : "Visual Input"
+SI -> LDM : "Raw Data"
+LDM -> LDM : "Process Detection"
+LDM -> AS : "Lane Departure Event"
+AS -> IS : "Alert Signal"
+IS -> DRV : "Warning"
+
+note right of LDM : "Accuracy > 95%\nClear Weather"
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title System Architecture - SAR-0004
+
+== System Boundary ==
+boundary "Traffic Sign Detection System" {
+    component [Sign Detection Module] as SDM
+    component [Image Processing Engine] as IPE
+    component [Alerting System] as AS
+}
+
+== External Actors ==
+actor "Camera Sensor" as Camera
+actor "Driver/User" as User
+actor "External Environment" as Environment
+
+== Interactions ==
+Camera -> IPE : Provide Raw Video Stream
+IPE -> SDM : Pass Processed Frames
+SDM -> AS : Detected Sign Data (Accuracy > 95%)
+AS -> User : Display Alert
+Environment -> Camera : Provide Lighting/Visual Input
+
+== Relationships ==
+SDM ..> IPE : uses
+AS ..> SDM : receives data
+@enduml

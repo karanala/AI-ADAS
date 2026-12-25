@@ -1,0 +1,35 @@
+@startuml
+title System Architecture: Model Export (SAR-0077)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Scientist" as User
+actor "Training Environment" as TrainingEnv
+
+package "System Boundary" {
+    component "Training Module" as TrainingModule
+    component "Model Export Service" as ExportService
+    database "Model Repository" as Repository
+    
+    component "CenterNet Model" as CenterNetModel
+    
+    note right of CenterNetModel : Trained Model State
+}
+
+User -> TrainingModule : Initiate Training
+TrainingModule -> CenterNetModel : Train Parameters
+TrainingModule -> ExportService : Request Export
+
+ExportService -> CenterNetModel : Extract Weights
+ExportService -> ExportService : Format as .pth (PyTorch)
+ExportService -> Repository : Save .pth File
+
+Repository --> User : Provide .pth File
+
+legend
+  Description:
+  The system facilitates the export of the trained CenterNet model 
+  into a .pth file compatible with the PyTorch framework.
+endlegend
+@enduml

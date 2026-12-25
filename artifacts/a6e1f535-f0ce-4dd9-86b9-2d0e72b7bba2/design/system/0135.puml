@@ -1,0 +1,21 @@
+@startuml
+title System Architecture - STK-0135
+
+actor "User" as User
+actor "Environment" as Env
+
+package "System Boundary" {
+    component "Dependency Manager" as DM
+    component "File System" as FS
+    component "Package Repository" as Repo
+}
+
+User -> DM : Execute pip install
+DM -> FS : Read requirements.txt
+FS --> DM : Dependency List
+DM -> Repo : Fetch Packages
+Repo --> DM : Package Data
+DM -> Env : Install Dependencies
+Env --> DM : Confirmation
+DM --> User : Installation Success
+@enduml

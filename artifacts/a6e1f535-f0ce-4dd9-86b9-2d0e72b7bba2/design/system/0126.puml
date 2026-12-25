@@ -1,0 +1,28 @@
+@startuml
+title System Architecture - SAR-0126
+
+package "External Environment" {
+    actor "Data Provider" as DP
+    actor "Data Consumer" as DC
+}
+
+package "System Boundary" {
+    component "Mapillary Vista Dataset" as MV_Data
+    component "Processing Engine" as ProcEngine
+    component "Modification Module" as ModModule
+    component "Output Generator" as OutGen
+    
+    interface "Data Input" as I_Input
+    interface "Processed Data" as I_Output
+}
+
+DP -> I_Input : Provide Raw Data
+I_Input -> MV_Data : Load Dataset
+MV_Data -> ModModule : Apply Modifications
+ModModule -> ProcEngine : Process Data
+ProcEngine -> OutGen : Generate Final Dataset
+OutGen -> I_Output : Export Results
+I_Output -> DC : Deliver Final Dataset
+
+note right of ProcEngine : Processes Mapillary Vista\nwith specified modifications
+@enduml

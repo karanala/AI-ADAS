@@ -1,0 +1,22 @@
+@startuml
+title System Architecture: Traffic Sign Data Distribution
+
+package "System Boundary" {
+    actor "Data Provider" as DP
+    component "Data Management System" as DMS
+    component "Training Module" as TM
+    component "Validation Module" as VM
+    component "Test Module" as TS
+    database "Traffic Sign Dataset" as DB
+}
+
+DP -> DB : Provide Raw Samples
+DB -> DMS : Load Data
+DMS -> DMS : Categorize by Class
+DMS -> TM : Allocate Training Set
+DMS -> VM : Allocate Validation Set
+DMS -> TS : Allocate Test Set
+TM -> DB : Access Training Data
+VM -> DB : Access Validation Data
+TS -> DB : Access Test Data
+@enduml

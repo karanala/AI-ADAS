@@ -1,0 +1,26 @@
+@startuml
+title System Architecture: Package Verification (STK-0143)
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Verification Engine" as VE
+    component "File Handler" as FH
+    component "Package Manager" as PM
+    
+    database "requirements-h5-to-uff.txt" as ReqFile
+}
+
+interface "Verification API" as API
+
+User -> API : Request Verification
+API -> VE : Initiate Verification
+VE -> FH : Read requirements-h5-to-uff.txt
+FH -> ReqFile : Fetch Package List
+ReqFile --> FH : List of Packages
+FH --> VE : Package List
+VE -> PM : Verify Installations
+PM --> VE : Verification Status
+VE --> API : Final Report
+API --> User : Success/Failure Notification
+@enduml

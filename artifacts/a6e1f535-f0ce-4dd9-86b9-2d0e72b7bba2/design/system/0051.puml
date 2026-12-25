@@ -1,0 +1,37 @@
+@startuml
+title System Architecture: Carpet Installation (SAR-0051)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+package "System Boundary: Vehicle Interior" {
+    
+    component [Carpet] as Carpet
+    component [Vehicle Chassis] as Chassis
+    component [Installation System] as Installer
+    
+    database "Reference Frame" as ReferenceFrame
+}
+
+actor "Maintenance Technician" as Technician
+actor "Vehicle Specification" as Specification
+
+    == System Context ==
+    Technician -> Installer : Perform Installation
+    Installer -> Carpet : Position Carpet
+    Carpet ..> ReferenceFrame : Align to Longitudinal Centerline
+    
+    == Requirements Constraint ==
+    note right of Carpet
+      Requirement:
+      Centerline coincidence
+      Tolerance: ±5.0 mm
+    end note
+
+    == Interfaces ==
+    Carpet -- Chassis : Physical Mounting
+    Installer -- Carpet : Alignment Interface
+    ReferenceFrame -- Chassis : Coordinate System
+}
+
+@enduml

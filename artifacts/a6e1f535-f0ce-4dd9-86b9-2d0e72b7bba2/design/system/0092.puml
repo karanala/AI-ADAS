@@ -1,0 +1,31 @@
+@startuml
+title System Architecture - SAR-0092
+
+package "System Boundary" {
+    component [Neural Network Model] as NN
+    component [Data Processor] as DP
+    component [Accuracy Evaluator] as AE
+    
+    interface "BDD Dataset" as BDD
+    interface "Classification Result" as CR
+}
+
+actor "System Administrator" as Admin
+actor "Training Environment" as TrainEnv
+
+package "Data Layer" {
+    database "BDD Dataset" as DB
+}
+
+Admin -> DB : Request Data
+DB -> DP : Provide Data
+DP -> NN : Feed Input
+NN -> AE : Output Prediction
+AE -> CR : Validate Accuracy
+
+note right of AE : Target: 95% Accuracy
+note right of NN : Trained on BDD
+
+TrainEnv -> NN : Update Weights
+NN -> CR : Final Classification
+@enduml

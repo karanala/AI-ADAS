@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: Object Detection Module (SAR-0060)
+
+package "System Boundary" {
+    [Object Detection Module] as ODM
+    
+    node "Detection Components" {
+        [Front Obstacle Detector] as FOD
+        [Vehicle Classifier] as VC
+        [Pedestrian Classifier] as PC
+    }
+    
+    [ODM] --> [FOD] : processes data
+    [FOD] --> [VC] : identifies vehicle
+    [FOD] --> [PC] : identifies pedestrian
+}
+
+actor "Environment" as Env
+actor "System Controller" as SC
+
+Env -> [ODM] : Provides visual input (Clear Visibility)
+[ODM] -> SC : Sends Detection Data (Confidence >= 90%)
+
+note right of [ODM]
+  Requirements:
+  - Range: >= 50 meters
+  - Confidence: >= 90%
+  - Targets: Vehicles, Pedestrians
+end note
+
+legend
+  Scope: Front obstacle detection within 50m range.
+endlegend
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title System Architecture - SAR-0019
+
+package "System Boundary" {
+    [Sensor Reader Module] as SRM
+    [GPS Module] as GPS
+    [CAN Bus Reader] as CBR
+}
+
+actor "Commercial Product" as User
+
+label "Interfaces"
+RM_GPS_Interface : CAN-to-USB
+RM_CAN_Interface : CAN-to-USB
+
+System_Interaction() {
+    GPS -right-> SRM : Data Stream
+    CBR -right-> SRM : Data Stream
+    RM_GPS_Interface : GPS Data
+    RM_CAN_Interface : CAN Bus Data
+    SRM -down-> User : Processed Data
+}
+
+note right of SRM : Processes data from GPS and CAN Bus
+note right of CBR : Provides CAN-to-USB connection
+@enduml

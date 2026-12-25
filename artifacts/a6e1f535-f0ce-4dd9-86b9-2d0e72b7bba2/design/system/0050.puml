@@ -1,0 +1,19 @@
+@startuml
+title System Architecture - SAR-0050
+
+package "System Boundary" {
+    [Carpet] as Carpet
+    note right of Carpet : Minimum surface area of 100 square feet
+}
+
+actor "User" as User
+actor "Maintenance System" as Maintenance
+
+User <-> Carpet : Interaction
+Maintenance <-> Carpet : Interaction
+
+legend
+  System Boundary: Carpet
+  Requirement: SYS-01@G6/SYS-0050
+endlegend
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+title System Architecture: CAN-to-USB Configuration Guide
+
+== System Boundary ==
+node "User Documentation System" {
+    [Configuration Guide Component] as ConfigGuide
+    [CAN-to-USB Cable Documentation] as CableDocs
+    
+    [ConfigGuide] --> [CableDocs] : references
+}
+
+== Actors ==
+actor "End User" as User
+actor "System Administrator" as Admin
+
+== Interactions ==
+User -> ConfigGuide : Requests configuration steps
+ConfigGuide -> User : Displays step-by-step guide
+Admin -> ConfigGuide : Updates documentation
+ConfigGuide -> CableDocs : Syncs updates
+
+== Interfaces ==
+interface "Documentation UI" as UI
+ConfigGuide <.. UI : provides
+
+note right of ConfigGuide
+  Requirement: SYS-01@G6/SYS-0013
+  Provides step-by-step 
+  configuration for CAN-to-USB cables.
+end note
+
+@enduml

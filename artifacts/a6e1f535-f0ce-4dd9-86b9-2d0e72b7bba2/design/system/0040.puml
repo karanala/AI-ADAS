@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: Candump Interface (SAR-0040)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle Network" as VehicleNetwork
+actor "System Operator" as Operator
+
+package "System Boundary" {
+    component "Candump Interface" as CandumpInterface
+    component "Data Processor" as DataProcessor
+    
+    database "Turn Signal Data" as SignalData
+}
+
+note right of CandumpInterface : Identifies and displays \nturn signal data packets
+
+VehicleNetwork -> CandumpInterface : Raw Data Packets
+CandumpInterface -> DataProcessor : Filtered Packets
+DataProcessor -> SignalData : Store/Retrieve
+DataProcessor -> CandumpInterface : Processed Data
+CandumpInterface -> Operator : Display Turn Signal Data
+
+legend
+  System Boundary:
+  - Candump Interface: Handles packet identification
+  - Data Processor: Processes turn signal logic
+endlegend
+@enduml

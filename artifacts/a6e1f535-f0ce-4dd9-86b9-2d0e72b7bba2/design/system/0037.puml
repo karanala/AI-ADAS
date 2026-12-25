@@ -1,0 +1,32 @@
+@startuml
+title System Architecture - SAR-0037
+
+== System Boundary ==
+node "Vehicle System" {
+    [Vehicle Speed Sensor] as Sensor
+    [Data Processing Unit] as Processor
+    [Network Interface] as Network
+    
+    note right of Processor : Processes raw data into \ncompatible format
+}
+
+== External Actors ==
+actor "Wireshark Analysis Tool" as Wireshark <<Software>>
+actor "Vehicle Dynamics" as Vehicle <<Environment>>
+
+== Interactions ==
+Vehicle -> Sensor : Provides raw speed data
+Sensor -> Processor : Raw data stream
+Processor -> Network : Formatted data packets
+Network -> Wireshark : Compatible packet data
+
+== Interfaces ==
+interface "Data Output Interface" as DataInterface
+Network .. DataInterface : implements
+
+legend
+  System Requirement:
+  The system shall provide vehicle speed data in a format 
+  compatible with Wireshark packet analysis tools.
+endlegend
+@enduml

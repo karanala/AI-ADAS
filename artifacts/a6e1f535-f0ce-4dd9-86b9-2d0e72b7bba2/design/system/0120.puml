@@ -1,0 +1,14 @@
+@startuml
+package "Lane Detection System" {
+    actor "Environment" as Env
+    component "Image Input" as Input
+    component "Hough Transform Engine" as Hough
+    component "Detection Logic" as Logic
+    component "System Output" as Output
+
+    Env -> Input : Provide Lane Image
+    Input -> Hough : Pass Image Data
+    Hough -> Logic : Processed Features
+    Logic -> Output : Lane Line Coordinates
+}
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+title System Architecture: Share GPS Installation
+
+== System Boundary ==
+node "Share GPS System" {
+    [App Store Interface] as AppStoreInt
+    [Installation Manager] as InstallMgr
+    [Application Package] as AppPkg
+}
+
+== External Actors ==
+actor "User" as User
+actor "Google Play Store" as PlayStore
+
+== Interactions ==
+User -> AppStoreInt : Request Install
+AppStoreInt -> PlayStore : Request Application
+PlayStore -> AppStoreInt : Provide Application Data
+AppStoreInt -> InstallMgr : Initiate Installation
+InstallMgr -> AppPkg : Deploy Application
+InstallMgr -> User : Confirm Installation Success
+
+== Interfaces ==
+AppStoreInt : "Google Play API"
+InstallMgr : "Installation Service"
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+title System Architecture: Compatibility Matrix (SAR-0075)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "System User" as User
+actor "External Software System" as ExternalSystem
+
+package "System Boundary" {
+    component [Compatibility Manager] as CM
+    component [Software Version Database] as DB
+    component [Compatibility Matrix Interface] as UI
+
+    database "Compatibility Data" as DataStore
+}
+
+note right of DB : Stores supported/unsupported versions
+note right of UI : Displays non-functional status for unsupported versions
+
+User -> UI : Request compatibility status
+UI -> CM : Query version compatibility
+CM -> DB : Retrieve version data
+DB -> CM : Return version status
+CM -> UI : Provide compatibility matrix
+UI -> User : Display supported/unsupported versions
+
+ExternalSystem -> UI : Query compatibility
+UI -> CM : Query version compatibility
+CM -> DB : Retrieve version data
+DB -> CM : Return version status
+CM -> UI : Provide compatibility matrix
+UI -> ExternalSystem : Return compatibility status
+
+legend
+  The system identifies all supported software versions
+  and explicitly lists unsupported versions as non-functional.
+endlegend
+@enduml

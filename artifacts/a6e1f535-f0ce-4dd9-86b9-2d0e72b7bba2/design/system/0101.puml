@@ -1,0 +1,22 @@
+@startuml
+package "Traffic Sign Recognition System" {
+    actor "Traffic Authority" as TA
+    actor "Road Infrastructure" as RI
+
+    component "Sign Capture Module" as SCM
+    component "Classification Engine" as CE
+    component "Data Storage" as DS
+    
+    interface "Sign Data" as SD
+    interface "Classification Results" as CR
+}
+
+TA -> SCM : Request Identification
+RI -> SCM : Provide Visual Input
+SCM -> CE : Send Raw Image Data
+CE -> CE : Analyze 15 Classes
+CE -> DS : Store Classified Data
+DS -> CE : Confirm Storage
+CE -> TA : Provide Classification Results
+note right of CE : Classes: 5-120km/h, EOSL, OTHER
+@enduml

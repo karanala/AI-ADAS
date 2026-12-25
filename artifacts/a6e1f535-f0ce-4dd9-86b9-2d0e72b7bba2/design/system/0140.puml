@@ -1,0 +1,18 @@
+@startuml
+title System Architecture - Virtual Environment Management
+
+actor "User" as User
+
+package "System Boundary" {
+    component "Environment Manager" as Manager
+    component "Virtual Environment Store" as Store
+    component "Task Configuration" as Config
+}
+
+User -> Manager : Request New Virtual Environment
+Manager -> Config : Retrieve Task Requirements
+Config -> Manager : Return Task Specs
+Manager -> Store : Create Environment Instance
+Store -> Manager : Confirm Creation
+Manager -> User : Notify Success
+@enduml

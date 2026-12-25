@@ -1,0 +1,30 @@
+@startuml
+title System Architecture - SAR-0008 (Vehicle Speed Monitoring)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle Sensors" as Vehicle
+actor "User Interface" as User
+
+package "System Boundary" {
+    component [Virtual CAN Bus] as CANBus
+    component [Speed Processing Module] as SpeedModule
+    component [Display Controller] as DisplayController
+}
+
+note right of CANBus : Source of vehicle speed data
+
+Vehicle -> CANBus : Publish Speed Data
+CANBus -> SpeedModule : Provide Speed Data
+
+note right of SpeedModule : Requirement: < 100ms latency
+
+SpeedModule -> DisplayController : Processed Speed Value
+DisplayController -> User : Display Speed
+
+legend
+  Requirement: SYS-01@G6/SYS-0008
+  Latency: 100ms
+endlegend
+@enduml

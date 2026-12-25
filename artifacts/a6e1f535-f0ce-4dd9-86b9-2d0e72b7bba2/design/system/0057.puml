@@ -1,0 +1,23 @@
+@startuml
+title System Architecture - SAR-0057
+
+== System Boundary ==
+node "System Boundary" {
+    [Data Processor] as Processor
+    database "Input Data Store" as DB
+}
+
+== External Actors ==
+actor "Data Source" as Source
+actor "System User" as User
+
+== Interactions ==
+Source -> DB : Provide Input Data
+DB -> Processor : Provide Data
+Processor -> Processor : Process points in specified sequence
+Processor -> User : Output Processed Data
+
+== Interfaces ==
+Processor ..> DB : Data Retrieval Interface
+Processor ..> Source : Data Input Interface
+@enduml

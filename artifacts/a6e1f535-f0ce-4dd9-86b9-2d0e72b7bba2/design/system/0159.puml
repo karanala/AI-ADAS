@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Lane Departure Warning (SAR-0159)
+
+package "Vehicle Environment" {
+    actor "Road Marking" as RM
+}
+
+package "System Boundary" {
+    component "Sensor Suite" as SS
+    component "Lane Detection Logic" as LDL
+    component "Warning System" as WS
+    
+    interface "Detection Data" as ID
+    interface "Warning Signal" as IS
+}
+
+actor "Driver" as DRV
+
+RM -> SS : Wheel Crossing
+SS -> LDL : Raw Sensor Data
+LDL -> LDL : Process Lane Position
+LDL -> WS : Lane Departure Event
+WS -> IS : Trigger Warning
+IS -> DRV : Audible/Visual Warning
+
+note right of LDL : Processing < 200ms
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+title System Architecture: Virtual Hardware Access Control (SAR-0006)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User/Process" as User
+actor "External Peripheral" as Peripheral
+
+package "System Boundary" {
+    
+    node "Virtual Hardware Layer" {
+        component [Access Control Manager] as ACM
+        component [Memory Mapping Table] as MMT
+        component [Peripheral Registry] as PR
+        
+        database "Authorized Configuration" as Config
+    }
+
+    component "Virtual Machine / Guest OS" as GuestOS
+    
+    interface "Hardware Access Request" as ReqInterface
+    interface "Validated Access" as AuthInterface
+}
+
+note right of ACM : Validates requests against \npredefined authorized set
+
+User -> GuestOS : Execute Instruction
+GuestOS -> ReqInterface : Request Access (Address/Peripheral)
+ReqInterface -> ACM : Forward Request
+
+ACM -> PR : Query Authorized Peripherals
+ACM -> MMT : Query Memory Addresses
+PR --> ACM : Allowed/Denied
+MMT --> ACM : Allowed/Denied
+
+alt Authorized
+    ACM -> AuthInterface : Grant Access
+    AuthInterface -> Peripheral : Execute Operation
+else Unauthorized
+    ACM -> GuestOS : Access Denied / Exception
+end
+
+legend
+    line [Access Control Manager] #LightBlue
+    Note: System restricts access to predefined \nauthorized peripherals and memory addresses.
+endlegend
+
+@enduml

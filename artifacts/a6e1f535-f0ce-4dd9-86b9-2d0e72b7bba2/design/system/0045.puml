@@ -1,0 +1,37 @@
+@startuml
+title System Architecture: Perspective Transform-based Distance Estimation (SAR-0045)
+
+package "System Boundary" {
+    [Distance Estimation System] as DES
+    
+    node "Processing Components" {
+        [Perspective Transform Engine] as PTE
+        [Measurement Accuracy Controller] as MAC
+        [Range Validator] as RV
+    }
+    
+    node "Data Interfaces" {
+        [Input Data Stream] as IDS
+        [Output Measurement] as OMS
+    }
+}
+
+actor "Sensor Source" as Sensor
+actor "System Operator" as Operator
+
+== Interactions ==
+
+Sensor -> IDS : Provide Visual/Spatial Data
+IDS -> PTE : Input Data
+PTE -> MAC : Processed Transformation
+MAC -> RV : Validate Accuracy (±[X] units)
+RV -> OMS : Final Distance Estimate ([Y] to [Z])
+OMS -> Operator : Display Measurement
+
+legend
+  Description:
+  - PTE: Performs perspective transform-based estimation.
+  - MAC: Ensures measurement accuracy of ±[X].
+  - RV: Validates range constraints [Y] to [Z].
+endlegend
+@enduml

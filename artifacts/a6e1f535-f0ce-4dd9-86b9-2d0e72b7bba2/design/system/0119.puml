@@ -1,0 +1,17 @@
+@startuml
+package "System Boundary" {
+    actor "Environment" as Env
+    component "Lane Detection System" as LDS
+    component "Deep Neural Network" as DNN
+    component "Inference Engine" as IE
+    interface "Frame Input" as FI
+    interface "Detection Output" as DO
+}
+
+Env -> FI : Provide Frame Data
+FI -> IE : Input Frame
+IE -> DNN : Execute Inference
+DNN -> IE : Processed Data
+IE -> DO : Detection Result
+DO -> Env : Lane Line Data
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+title System Architecture - SAR-0129
+
+actor "System Operator" as Op
+actor "Data Source" as DS
+
+package "System Boundary" {
+    component "Data Processor" as DP
+    component "Image Repository" as IR
+    component "Validation Engine" as VE
+}
+
+DS -> DP : Provide Raw Data
+DP -> IR : Store Images
+IR -> VE : Request Verification
+VE -> DP : Validate Count (15,303)
+DP -> Op : Deliver Final Dataset
+@enduml

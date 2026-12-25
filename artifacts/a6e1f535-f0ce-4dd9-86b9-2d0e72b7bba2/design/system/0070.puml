@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: Training Environment Configuration (SAR-0070)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "Installation Documentation" as DocSystem <<System>>
+
+package "System Boundary" {
+    component "Training Environment Configuration Interface" as ConfigInterface
+    component "Functional Link Handler" as LinkHandler
+    component "Training Environment" as TrainingEnv
+    
+    database "Installation Documentation" as DocStore
+}
+
+User -> ConfigInterface : Access Configuration
+ConfigInterface -> LinkHandler : Request Documentation Link
+LinkHandler -> DocStore : Retrieve Link
+DocStore --> LinkHandler : Provide Link
+LinkHandler --> ConfigInterface : Display Link
+ConfigInterface --> User : Provide Functional Link
+
+ConfigInterface -> TrainingEnv : Configure Environment
+TrainingEnv --> ConfigInterface : Confirmation
+
+note right of LinkHandler
+  Requirement: SYS-01@G6/SYS-0070
+  Functional link to installation 
+  documentation for configuration.
+end note
+
+@enduml

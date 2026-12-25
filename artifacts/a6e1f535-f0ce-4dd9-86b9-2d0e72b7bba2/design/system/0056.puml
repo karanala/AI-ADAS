@@ -1,0 +1,26 @@
+@startuml
+title System Architecture - SAR-0056
+
+== System Boundary ==
+node "System Boundary" {
+    [Graphical Slider Interface] as UI
+    [Input Processor] as Processor
+    [Response Controller] as Controller
+}
+
+== External Actors ==
+actor "User" as User
+
+== Interactions ==
+User -> UI : Input Interaction
+UI -> Processor : Send Input Data
+Processor -> Controller : Process Input
+Controller -> UI : Update Graphical State
+UI -> User : Visual Feedback (within 100ms)
+
+legend
+  Requirement:
+  The system shall provide a graphical slider interface 
+  that responds to user input within 100 milliseconds.
+endlegend
+@enduml

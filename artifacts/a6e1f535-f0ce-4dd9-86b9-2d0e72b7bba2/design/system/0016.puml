@@ -1,0 +1,29 @@
+@startuml
+title System Architecture: Car Sensor Data Processing (SAR-0016)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Car" as Car
+actor "Center Processing Computer" as CPC
+
+package "System Boundary" {
+    component "Sensor Data Input Interface" as InputInterface
+    component "Data Processing Unit" as ProcessingUnit
+    
+    database "Sensor Data Store" as DataStore
+}
+
+Car --> InputInterface : "Sends Car Sensor Data (Speed, Turn Signal Status)"
+note right of Car : Frequency >= 10 Hz
+
+InputInterface --> ProcessingUnit : "Forward Data"
+ProcessingUnit --> DataStore : "Store/Process Data"
+
+legend right
+  System Boundary:
+  - Car Sensor Data (Speed, Turn Signal Status)
+  - Minimum Frequency: 10 Hz
+endlegend
+
+@enduml

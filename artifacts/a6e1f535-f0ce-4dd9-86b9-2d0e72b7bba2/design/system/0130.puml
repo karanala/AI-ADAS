@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - Dataset Partitioning (SYS-0130)
+
+package "System Boundary" {
+    actor "Data Source" as DS
+    component "Data Processor" as DP
+    component "Storage Manager" as SM
+    database "Final Dataset" as DB
+    
+    component "Training Set" as TS
+    component "Validation Set" as VS
+    component "Testing Set" as TS_Test
+}
+
+DS -> DP : Provide Raw Data
+DP -> DB : Store Final Dataset
+DP -> SM : Request Partitioning
+
+SM -> DB : Extract 10,712 Images
+DB -> TS : Assign Training Data
+SM -> DB : Extract 2,296 Images
+DB -> VS : Assign Validation Data
+SM -> DB : Extract 2,295 Images
+DB -> TS_Test : Assign Testing Data
+@enduml

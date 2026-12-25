@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Geographic Location Ranking
+
+package "System Boundary" {
+    component "Data Ingestion" as DI
+    component "Geospatial Processor" as GP
+    component "Ranking Engine" as RE
+    database "Spatial Data Store" as SDS
+}
+
+actor "User" as User
+actor "External Data Source" as EDS
+
+interface "Data Input" as I1
+interface "Ranking Results" as I2
+
+EDS -> I1 : Provide Spatial Data
+I1 -> DI : Raw Data
+DI -> SDS : Store Data
+SDS -> GP : Query Points
+GP -> RE : Process Density
+RE -> I2 : Ranked Locations
+I2 -> User : Display Rankings
+
+note right of GP : Calculates intersection\npoint density
+note right of RE : Filters by\nspecified timeframe
+@enduml

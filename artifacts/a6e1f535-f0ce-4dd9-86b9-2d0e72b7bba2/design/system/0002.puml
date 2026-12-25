@@ -1,0 +1,37 @@
+@startuml
+title System Architecture: Forward Collision Warning (SAR-0002)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "Autonomous Vehicle System" {
+    
+    component [Obstacle Detection Sensor] as Sensor
+    component [Collision Warning Logic] as Logic
+    component [Warning Interface] as UI
+    
+    database "Detection Data" as Data
+}
+
+== External Actors ==
+actor "Environment" as Environment
+actor "Driver" as Driver
+
+== Interactions ==
+Environment -> Sensor : Obstacle Presence (within 50m)
+Sensor -> Logic : Detection Signal
+Logic -> Data : Query/Update Status
+Logic -> UI : Trigger Warning Signal
+UI -> Driver : Forward Collision Warning (within 100ms)
+
+== System Interfaces ==
+interface "Sensor Data Interface" as SDI
+interface "Warning Alert Interface" as WAI
+
+Sensor -- SDI
+Logic -- SDI
+UI -- WAI
+Logic -- WAI
+
+@enduml

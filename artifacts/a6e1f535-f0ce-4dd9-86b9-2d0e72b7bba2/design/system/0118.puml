@@ -1,0 +1,26 @@
+@startuml
+title System Architecture: Lane Departure Warning (SAR-0118)
+
+package "Vehicle Environment" {
+    actor "Road Environment" as Road
+}
+
+package "System Boundary" {
+    component "Lane Detection Module" as LDM
+    component "Warning Controller" as WC
+    component "Alert Interface" as AI
+    
+    interface "Detection Data" as ID
+    interface "Warning Signal" as IS
+}
+
+actor "Driver" as Driver
+
+Road -> LDM : Lane Line Data
+LDM -> WC : Violation Detected (within 200ms)
+WC -> AI : Trigger Warning
+AI -> Driver : Visual/Auditory Alert
+
+LDM ..> ID : <<provides>>
+WC ..> IS : <<provides>>
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title System Architecture - SAR-0134
+
+package "Production Environment" {
+    component [Script Runner] as SR
+    component [Python Interpreter] as PI
+    component [File System] as FS
+    
+    interface "Script Execution" as IExec
+    
+    SR -- IExec : "executes"
+    PI -- IExec : "interprets"
+    SR --> PI : "calls"
+    PI --> FS : "reads"
+}
+
+actor "System Administrator" as Admin
+actor "Python Script" as Script
+
+Admin -> SR : "deploy script"
+Script -> SR : "input data"
+SR -> PI : "execute"
+PI -> FS : "load script"
+FS --> PI : "script content"
+PI --> SR : "execution result"
+SR --> Script : "output"
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: OBD2/CAN Bus Interface (SAR-0034)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle CAN Bus" as Vehicle
+actor "External Diagnostic Tool" as Tool
+
+package "System Boundary" {
+    node "OBD2 Interface Module" {
+        component [Physical Interface] as PhysicalLayer
+        component [Logical Interface] as LogicalLayer
+        component [CAN Bus Controller] as CANController
+    }
+}
+
+Vehicle <-> PhysicalLayer : "Physical Connection (OBD2 Standard)"
+PhysicalLayer -> LogicalLayer : "Raw Data"
+LogicalLayer -> CANController : "Processed Data"
+CANController <-> Vehicle : "CAN Protocol Communication"
+
+Tool <-> LogicalLayer : "Diagnostic Queries/Responses"
+
+note right of PhysicalLayer : Compliant with OBD2 standard
+note right of LogicalLayer : Provides logical interface to vehicle data
+@enduml

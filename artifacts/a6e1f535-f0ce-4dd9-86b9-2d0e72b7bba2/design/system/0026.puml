@@ -1,0 +1,28 @@
+@startuml
+title System Architecture: CAN-to-USB Interface (SYS-0026)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External Device" as ExternalDevice
+actor "Host System" as HostSystem
+
+package "System Boundary" {
+    component "System Software" as SystemSoftware
+    
+    interface "USB Interface" as USB_Interface
+    component "CAN-to-USB Adapter" as CANAdapter
+    
+    database "CAN Bus" as CANBus
+}
+
+ExternalDevice <-> CANBus : "CAN Protocol"
+CANBus <-> CANAdapter : "Physical Connection"
+CANAdapter <-> USB_Interface : "USB Data Transmission"
+USB_Interface <-> SystemSoftware : "Data Exchange"
+SystemSoftware <-> HostSystem : "Command/Data"
+
+note right of CANAdapter : "Standard CAN-to-USB adapter"
+note bottom of USB_Interface : "Facilitates data transmission over USB"
+
+@enduml

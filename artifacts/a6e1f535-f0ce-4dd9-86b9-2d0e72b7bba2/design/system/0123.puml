@@ -1,0 +1,20 @@
+@startuml
+title System Architecture: Decoder Filter Configuration
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Interface" as ConfigUI
+    component "Filter Manager" as FilterMgr
+    component "Network Output" as NetOut
+    
+    interface "Filter Selection" as FilterIntf
+}
+
+User -> ConfigUI : Select Filter Count
+ConfigUI -> FilterMgr : Set Filter Count (128, 64, 32, 16, 8)
+FilterMgr -> NetOut : Apply Configuration
+NetOut ..> FilterMgr : Status Update
+
+note right of ConfigUI : Supports 128, 64, 32, 16, 8
+@enduml

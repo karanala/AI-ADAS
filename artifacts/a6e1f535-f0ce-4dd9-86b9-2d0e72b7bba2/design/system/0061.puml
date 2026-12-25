@@ -1,0 +1,38 @@
+@startuml
+title System Architecture: Object Detection Module (SAR-0061)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Traffic Environment" as Environment
+actor "System Operator" as Operator
+
+package "System Boundary" {
+    
+    component [Object Detection Module] as ODM <<System>> {
+        [Traffic Sign Detector] as TSD
+        [Accuracy Validator] as AV
+    }
+
+    database "Traffic Data" as DB
+}
+
+interface "Visual Input Stream" as InputInterface
+interface "Detection Results" as OutputInterface
+
+Environment --> InputInterface : Provides visual data
+InputInterface --> TSD : "Clear Visibility Data"
+
+TSD --> AV : "Detected Signs"
+AV --> DB : "Log Detection"
+
+TSD --> OutputInterface : "Processed Data"
+OutputInterface --> Operator : "Detection Alerts"
+
+note right of TSD
+  Requirement:
+  Minimum 95% accuracy
+  under clear visibility
+end note
+
+@enduml

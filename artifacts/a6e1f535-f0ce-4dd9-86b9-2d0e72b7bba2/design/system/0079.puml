@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: Model Conversion to ONNX (STK-0079)
+
+skinparam actorStyle awesome
+skinparam componentStyle uml2
+
+actor "User" as User
+actor "External Model Source" as ExternalSource
+
+package "System Boundary" {
+    component "Model Conversion System" as ConversionSystem {
+        component "Input Handler" as InputHandler
+        component "Conversion Engine" as ConversionEngine
+        component "ONNX Exporter" as ONNXExporter
+        
+        database "Model Repository" as Repository
+    }
+}
+
+node "External System" {
+    component "ONNX Runtime" as ONNXRuntime
+}
+
+User -> InputHandler : Provide Model Source
+InputHandler -> Repository : Store/Retrieve Model
+InputHandler -> ConversionEngine : Initiate Conversion
+ConversionEngine -> Repository : Fetch Model Data
+ConversionEngine -> ONNXExporter : Generate ONNX Representation
+ONNXExporter -> User : Provide ONNX File
+ONNXExporter -> ONNXRuntime : Validate Compatibility
+
+legend
+  Requirement: STK-0079
+  The system shall support the conversion of models into the ONNX (Open Neural Network Exchange) format.
+endlegend
+@enduml

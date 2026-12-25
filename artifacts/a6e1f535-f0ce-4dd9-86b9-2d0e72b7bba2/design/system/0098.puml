@@ -1,0 +1,22 @@
+@startuml
+title System Architecture - SAR-0098
+
+package "External Environment" {
+    actor "MTSD Dataset" as MTSD
+}
+
+package "System Boundary" {
+    component "Image Processor" as IP
+    component "Bounding Box Generator" as BBG
+    component "Classification Engine" as CE
+    
+    interface "Sign Data" as SD
+    interface "Cropped Image" as CI
+}
+
+MTSD -> SD : Provide Sign Data
+SD -> BBG : Input Data
+BBG -> IP : Sign Bounding Boxes
+IP -> CE : Cropped Images
+CE -> IP : Classification Results
+@enduml

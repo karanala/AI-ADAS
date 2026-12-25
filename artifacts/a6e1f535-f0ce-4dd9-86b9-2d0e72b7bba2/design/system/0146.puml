@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Line to Coordinate Mapping (STK-0146)
+
+package "External Environment" {
+    actor "Space Environment" as Env
+}
+
+package "System Boundary" {
+    component "Detection Module" as Det
+    component "Mapping Engine" as Map
+    component "Coordinate Processor" as Proc
+    
+    interface "Detection Data" as I_Det
+    interface "Coordinate Data" as I_Coord
+}
+
+actor "System Operator" as Op
+
+Env -> Det : "Detected Line Data"
+Det -> Map : "Raw Line Data"
+Map -> Proc : "Mapped Coordinates"
+Proc -> Op : "Positioning Data (±0.1 accuracy)"
+
+note right of Map : "Maps Line (A) to Point (B)"
+@enduml

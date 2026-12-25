@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: GPS Velocity Calculation (SAR-0022)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "GPS Satellite System" as GPS_Sat
+actor "Vehicle Operator" as Operator
+
+package "System Boundary" {
+    component [GPS Receiver] as GPS_Rec
+    component [Velocity Calculator] as Vel_Calc
+    component [Vehicle Control System] as Vehicle_Sys
+    
+    database "Position Data" as Data_Store
+}
+
+GPS_Sat <-> GPS_Rec : "Satellite Signals"
+GPS_Rec --> Vel_Calc : "GPS Signal (min 1 Hz)"
+Vel_Calc --> Data_Store : "Update Velocity"
+Data_Store --> Vehicle_Sys : "Velocity Data"
+Vehicle_Sys --> Operator : "Vehicle Status"
+
+note right of GPS_Rec : "Requirement: Minimum 1 Hz update rate"
+note bottom of Vel_Calc : "Calculates vehicle velocity from GPS signal"
+
+@enduml

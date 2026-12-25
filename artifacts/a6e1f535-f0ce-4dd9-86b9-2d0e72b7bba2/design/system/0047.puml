@@ -1,0 +1,36 @@
+@startuml
+title System Architecture: Perspective Transform Mapping (SAR-0047)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "System Boundary" {
+    
+    package "Coordinate Mapping System" {
+        component [Perspective Transform Engine] as PTE
+        component [Coordinate Mapper] as CM
+        database "Transform Matrices" as TM
+    }
+}
+
+== External Actors ==
+actor "Bird's-Eye View Source" as BEV_Source
+actor "Camera Image Source" as Camera_Source
+actor "Navigation System" as Nav_Sys
+
+== Interactions ==
+BEV_Source --> CM : Provide BEV Coordinates
+Camera_Source --> CM : Provide Camera Image Coordinates
+CM --> TM : Request Transformation Matrices
+TM --> CM : Provide Matrices
+CM --> PTE : Input Coordinates & Matrices
+PTE --> CM : Processed Mapping
+CM --> Nav_Sys : Output Mapped Coordinates
+
+== Interfaces ==
+interface "Matrix Mapping Interface" as MI
+CM <..> MI : uses
+PTE <..> MI : uses
+
+@enduml

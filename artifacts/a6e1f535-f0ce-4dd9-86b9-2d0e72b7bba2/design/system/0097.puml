@@ -1,0 +1,23 @@
+@startuml
+title System Architecture - MTSD Data Processing
+
+package "External Environment" {
+    actor "Data Source" as DS
+    component "Mapillary Traffic Sign Dataset" as MTSD
+}
+
+package "System Boundary" {
+    component "Data Ingestion Module" as DIM
+    component "MTSD Parser" as MP
+    component "Processing Engine" as PE
+    
+    interface "Ingestion API" as IAPI
+    interface "Processing Interface" as IP
+}
+
+DS -> IAPI : Provide MTSD Data
+IAPI -> DIM : Receive Data
+DIM -> MP : Forward Data
+MP -> PE : Processed Data
+PE -> IP : Output Results
+@enduml

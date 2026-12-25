@@ -1,0 +1,40 @@
+@startuml
+title System Architecture: Distance-to-Coordinate Transformation (SAR-0046)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External Sensor" as Sensor
+actor "User Interface" as UI
+
+package "System Boundary" {
+    
+    component [Measurement Input Handler] as InputHandler
+    component [Transformation Engine] as TransformEngine
+    component [Coordinate Mapper] as CoordMapper
+    
+    database "Coordinate Reference" as RefData
+}
+
+note right of TransformEngine
+  Requirement:
+  ±1% precision of 
+  total image dimensions
+end note
+
+Sensor -> InputHandler : Real-world distance measurements
+InputHandler -> TransformEngine : Raw measurement data
+
+TransformEngine -> RefData : Fetch transformation matrix
+RefData --> TransformEngine : Matrix coefficients
+
+TransformEngine -> CoordMapper : Processed coordinates
+CoordMapper -> UI : Bird's-eye view image coordinates
+
+legend
+  Description:
+  Maps real-world distance measurements 
+  to bird's-eye view image coordinates.
+endlegend
+
+@enduml

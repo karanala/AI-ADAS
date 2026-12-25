@@ -1,0 +1,15 @@
+@startuml
+package "System Boundary" {
+    actor "User" as User
+    component "Environment Manager" as EM
+    component "Python Installer" as PI
+    component "File System" as FS
+}
+
+User -> EM : request_create_env(name, "3.6")
+EM -> PI : install_python(version="3.6")
+PI -> FS : write_files()
+FS --> PI : success
+PI --> EM : installation_complete
+EM --> User : environment_ready
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - SAR-0009 (Turn Signal Data Processing)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Virtual CAN Bus" as VirtualCAN <<External System>>
+actor "Application Layer" as AppLayer <<External System>>
+
+package "System Boundary" {
+    component [Turn Signal Processor] as TSP
+    
+    component "Data Input Interface" as InputInterface
+    component "Latency Controller" as LatencyController
+    component "Data Output Interface" as OutputInterface
+
+    InputInterface -> LatencyController : Raw Turn Signal Data
+    LatencyController -> OutputInterface : Processed Data
+}
+
+VirtualCAN -> InputInterface : Send Turn Signal Data
+OutputInterface -> AppLayer : Provide Turn Signal Data (Latency < 50ms)
+
+note right of LatencyController : Ensures < 50ms latency requirement
+@enduml

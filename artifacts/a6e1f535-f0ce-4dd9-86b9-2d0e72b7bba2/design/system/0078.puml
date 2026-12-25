@@ -1,0 +1,29 @@
+@startuml
+title System Architecture: Model Conversion to TensorRT (SAR-0078)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Scientist" as User
+actor "NVIDIA Jetson Nano" as Hardware
+
+package "System Boundary" {
+    component [Model Converter] as Converter
+    component [TensorRT Engine] as Engine
+    component [Inference Engine] as Inference
+    
+    database "Model Repository" as Repo
+    
+    note right of Converter : Converts models to \nTensorRT engine files
+    note right of Inference : Target: 30 FPS \non Jetson Nano
+}
+
+User -> Repo : Select Model
+Repo -> Converter : Provide Model Data
+Converter -> Engine : Generate .engine file
+Engine -> Inference : Load for Execution
+Inference -> Hardware : Execute Inference
+
+relationship "allocated-to" : "SYS-01@G6/SYS-0078"
+note bottom of Converter : Requirement: Minimum 30 FPS
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Lane Line Detection (SAR-0158)
+
+package "External Environment" {
+    actor "Environment" as Env
+}
+
+package "System Boundary" {
+    component "Input Sensor" as Sensor
+    component "Lane Detection Engine" as Engine
+    component "Confidence Scorer" as Scorer
+    
+    interface "Raw Data" as RawData
+    interface "Detection Result" as Result
+}
+
+actor "System Controller" as Controller
+
+Env -> Sensor : "Visual Input (Day/Night/Weather)"
+Sensor -> RawData : "Stream Data"
+RawData -> Engine : "Process Frames"
+Engine -> Scorer : "Evaluate Confidence"
+Scorer -> Result : "Score >= 0.85"
+Result -> Controller : "Validated Lane Lines"
+
+note right of Scorer : "Handles: Daylight, Dusk, Night, Rain, Snow"
+@enduml

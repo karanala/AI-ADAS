@@ -1,0 +1,26 @@
+@startuml
+title System Architecture: Lane Line Segmentation (SAR-0121)
+
+package "System Boundary" {
+    component "Data Input" as DI
+    component "U-Net Architecture" as UNet
+    component "Segmentation Engine" as SE
+    database "Lane Line Dataset" as DB
+}
+
+actor "User" as User
+actor "Evaluation System" as Eval
+
+interface "Input Stream" as I1
+interface "Segmentation Map" as I2
+
+User -> I1 : Provide Image Data
+I1 -> DI : Receive Data
+DI -> UNet : Forward Pass
+UNet -> SE : Process Features
+SE -> I2 : Generate Mask
+I2 -> Eval : Validate mIoU
+Eval -> User : Display Results
+
+note right of UNet : Target mIoU > 0.85
+@enduml

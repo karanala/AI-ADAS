@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: Object Center Detection (SAR-0066)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Source" as Source
+actor "System Operator" as Operator
+
+package "System Boundary" {
+    
+    component [Keypoint Detector] as Detector <<Component>>
+    component [Accuracy Validator] as Validator <<Component>>
+    component [Data Processor] as Processor <<Component>>
+
+    database "Designated Dataset" as Dataset
+    
+    note right of Detector : Detects object center\n(Min 95% Accuracy)
+}
+
+Source -> Processor : Provide Image Data
+Processor -> Detector : Pass Data
+Detector -> Detector : Identify Keypoints
+Detector -> Validator : Submit Detection Results
+Validator -> Dataset : Validate against Dataset
+Validator -> Processor : Return Validated Data
+Processor -> Operator : Display Detected Center
+
+legend
+  Requirement: SYS-01@G6/SYS-0066
+  Accuracy: >= 95%
+endlegend
+
+@enduml

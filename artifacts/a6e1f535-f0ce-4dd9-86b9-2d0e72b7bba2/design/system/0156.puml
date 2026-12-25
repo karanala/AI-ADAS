@@ -1,0 +1,28 @@
+@startuml
+title System Architecture: Line of Best Fit Calculation
+
+package "System Boundary" {
+    component "Data Input Source" as DIS
+    component "MLE Processor" as MLE
+    component "L2 Metric Evaluator" as L2
+    component "Result Output" as RO
+}
+
+actor "Data Provider" as DP
+actor "System Analyst" as SA
+
+interface "Data Stream" as DS
+interface "Calculation Result" as CR
+
+DP -> DS : Provide Group Data
+DS -> DIS
+DIS -> MLE : Send Data
+MLE -> L2 : Request Constraint Validation
+L2 -> MLE : Return L2 Metric
+MLE -> RO : Send Calculated Line
+RO -> CR
+CR -> SA : Display Results
+
+note right of MLE : Maximum-Likelihood Estimation
+note right of L2 : L2 Distance Constraint
+@enduml

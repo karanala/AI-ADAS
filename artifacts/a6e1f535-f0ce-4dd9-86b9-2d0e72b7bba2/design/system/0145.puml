@@ -1,0 +1,17 @@
+@startuml
+package "System Boundary" {
+    actor "Image Source" as Source
+    component "Hough Transform Engine" as Engine
+    component "Coordinate Mapper" as Mapper
+    database "Image Space A" as SpaceA
+    database "New Space B" as SpaceB
+}
+
+Source -> SpaceA : Provide Image Data
+SpaceA -> Engine : Input Data
+Engine -> Mapper : Request Transformation
+Mapper -> SpaceA : Access Coordinates
+Mapper -> SpaceB : Apply Transformation Function
+Mapper -> Engine : Return Mapped Data
+Engine -> SpaceB : Store Result
+@enduml

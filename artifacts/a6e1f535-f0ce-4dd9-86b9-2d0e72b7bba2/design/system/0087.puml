@@ -1,0 +1,21 @@
+@startuml
+package "Python Environment" {
+    component "PyTorch 1.0" as PT1
+    component "PyTorch 1.1" as PT2
+    interface "Installation API" as I_Inst
+    interface "Execution API" as I_Exec
+    
+    PT1 -- I_Inst
+    PT1 -- I_Exec
+    PT2 -- I_Inst
+    PT2 -- I_Exec
+}
+
+actor "Developer" as Dev
+actor "System Administrator" as Admin
+
+Dev -> I_Exec : Execute Model
+Admin -> I_Inst : Install Version
+PT1 ..> I_Exec : Supports
+PT2 ..> I_Exec : Supports
+@enduml

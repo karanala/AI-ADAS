@@ -1,0 +1,19 @@
+@startuml
+title System Architecture - SAR-0088
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Guide" as ConfigGuide
+    component "Environment Setup" as EnvSetup
+    
+    interface "Setup Instructions" as SetupIntf
+}
+
+actor "External Repository" as Repo <<External>>
+
+User -> ConfigGuide : Access Configuration
+ConfigGuide -> SetupIntf : Direct to Instructions
+SetupIntf -> Repo : Provide URL (ctdet2onnx.md)
+Repo -> User : Provide Environment Setup Details
+@enduml

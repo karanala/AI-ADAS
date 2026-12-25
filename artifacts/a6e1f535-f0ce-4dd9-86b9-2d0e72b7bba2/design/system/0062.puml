@@ -1,0 +1,41 @@
+@startuml
+title System Architecture: Forward Collision Warning (SAR-0062)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Environment/Obstacle" as Obstacle
+actor "User/Driver" as User
+
+package "System Boundary" {
+    
+    component [Obstacle Detection Sensor] as Sensor
+    component [Collision Warning Logic] as Logic
+    component [Alert Interface] as AlertUI
+    
+    database "Detection Data" as DataStore
+}
+
+note right of Sensor : Detects obstacle within 50m range
+note right of Logic : Processes warning within 100ms
+note right of AlertUI : Provides visual/auditory alert
+
+Obstacle -> Sensor : Presence Signal
+Sensor -> Logic : Obstacle Data
+Logic -> AlertUI : Trigger Warning
+AlertUI -> User : Warning Alert
+
+== Interactions ==
+sequenceDiagram
+participant Obstacle
+participant Sensor
+participant Logic
+participant AlertUI
+participant User
+
+Obstacle -> Sensor: Detected within 50m
+Sensor -> Logic: Obstacle Data
+Note over Logic: Process within 100ms
+Logic -> AlertUI: Trigger Warning
+AlertUI -> User: Warning Alert
+@enduml

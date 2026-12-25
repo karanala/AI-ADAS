@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: CAN to USB Transmission (STK-0030)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "External Device" as ExternalDevice
+actor "Host Computer" as HostComputer
+
+package "System Boundary" {
+    component "Processing Unit" as ProcessingUnit
+    component "USB Controller" as USBController
+    
+    interface "USB Type B Interface" as USBInterface
+}
+
+note right of ProcessingUnit : Processes CAN messages
+note right of USBController : Compliant with USB 2.0
+
+ExternalDevice <-> ProcessingUnit : CAN Data
+ProcessingUnit -> USBController : Processed Data
+USBController <..> USBInterface : Physical Connection
+USBInterface <-> HostComputer : USB 2.0 Protocol
+
+legend
+  System Requirement:
+  The system shall transmit processed CAN messages via a 
+  USB Type B physical interface compliant with the USB 2.0 specification.
+endlegend
+@enduml

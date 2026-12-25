@@ -1,0 +1,25 @@
+@startuml
+title System Architecture: Camera Calibration Interface (SAR-0044)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "OpenADAS Software" as OpenADAS
+
+package "System Boundary" {
+    component "Camera Calibration Interface" as CalibrationUI
+    component "Calibration Logic" as CalibrationLogic
+    
+    database "Calibration Data" as DB
+}
+
+User -> CalibrationUI : "Initiate Calibration"
+CalibrationUI -> CalibrationLogic : "Request Calibration Parameters"
+CalibrationLogic -> OpenADAS : "Execute Calibration Procedure"
+OpenADAS -> CalibrationLogic : "Return Calibration Results"
+CalibrationLogic -> CalibrationUI : "Update UI Status"
+CalibrationUI -> DB : "Store Calibration Data"
+
+note right of CalibrationUI : Provides UI for OpenADAS \nsoftware to perform camera calibration.
+@enduml

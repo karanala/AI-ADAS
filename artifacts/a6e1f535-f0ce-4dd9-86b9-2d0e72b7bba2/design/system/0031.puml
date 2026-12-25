@@ -1,0 +1,28 @@
+@startuml
+title System Architecture - SAR-0031
+
+== System Boundary ==
+node "System Boundary" {
+    component [System] as sys
+    
+    package "Physical Interfaces" {
+        port "USB-B Port" as port_b
+        port "USB-A Port" as port_a
+    }
+}
+
+== External Actors ==
+actor "External Device" as external_device
+actor "Power Source" as power_source
+
+== Interactions ==
+external_device <-> port_a : "Data & Power"
+power_source -> port_a : "Power Supply"
+port_a <-> port_b : "USB-B to USB-A Cable"
+port_b <-> sys : "Data & Power Connectivity"
+
+legend
+    System shall provide a physical interface compatible with a 
+    USB-B to USB-A cable for data and power connectivity.
+endlegend
+@enduml

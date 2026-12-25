@@ -1,0 +1,19 @@
+@startuml
+title System Architecture: Line Segment Grouping (SAR-0154)
+
+actor "GIS Analyst" as Analyst
+
+package "System Boundary" {
+    component "Input Data Source" as IDS
+    component "Geometry Processor" as GP
+    component "Grouping Logic" as GL
+    component "Output Store" as OS
+}
+
+Analyst -> IDS : Request Line Segments
+IDS -> GP : Provide Segment Data
+GP -> GL : Send Segment Coordinates
+GL -> GL : Evaluate Grouping (Dist < 0.5m, Angle < 5deg)
+GL -> OS : Store Grouped Lines
+OS -> Analyst : Display Grouped Results
+@enduml

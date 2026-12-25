@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Coordinate Selection Interface (SAR-0055)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+
+package "System Boundary" {
+    component [User Interface] as UI
+    component [Coordinate System Manager] as CSM
+    component [Point Selection Handler] as PSH
+    
+    database "Coordinate Data" as DB
+}
+
+User -> UI : Select Point on Coordinate System
+UI -> PSH : Request Selection
+PSH -> CSM : Validate Point Location
+CSM -> DB : Query Coordinate Data
+DB --> CSM : Return Data
+CSM --> PSH : Confirm Selection
+PSH --> UI : Update Display
+UI --> User : Show Selected Point
+
+note right of UI : Requirement: SYS-01@G6/SYS-0055\nSelect specific point on defined coordinate system.
+@enduml

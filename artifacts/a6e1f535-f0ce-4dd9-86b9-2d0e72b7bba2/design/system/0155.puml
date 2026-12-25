@@ -1,0 +1,20 @@
+@startuml
+title System Architecture - SAR-0155
+
+package "System Boundary" {
+    component "Data Interface" as DI
+    component "Line Group Processor" as LGP
+    component "Validation Engine" as VE
+}
+
+actor "External Source" as ES
+interface "Validated Data Input" as VDI
+
+ES -> VDI : Submit Line Groups
+VDI -> DI : Forward Data
+DI -> VE : Validate Input
+VE -> LGP : Pass Validated Data
+LGP -> LGP : Process Step (3)
+LGP -> DI : Return Result
+DI -> ES : Output Result
+@enduml

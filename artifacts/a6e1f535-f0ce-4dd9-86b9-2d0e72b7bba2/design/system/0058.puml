@@ -1,0 +1,35 @@
+@startuml
+title System Architecture: Camera Calibration Data Persistence
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Operator" as Operator
+actor "Camera Hardware" as Camera
+
+package "System Boundary" {
+    component "Calibration Manager" as CalibrationManager
+    component "File System Interface" as FileSystemInterface
+    database "Storage" as Storage
+    
+    file "data/camera_calib.txt" as CalibFile
+}
+
+note right of CalibrationManager : Processes calibration data
+note right of FileSystemInterface : Handles I/O operations
+
+Operator -> CalibrationManager : Initiate Calibration
+CalibrationManager -> Camera : Request Calibration Data
+Camera --> CalibrationManager : Provide Calibration Data
+
+CalibrationManager -> FileSystemInterface : Write Calibration Data
+FileSystemInterface -> CalibFile : Save data to file
+
+CalibFile ..> Storage : Persisted Data
+
+legend
+  Description:
+  The system captures calibration data from the camera hardware
+  and persists it to the local file system upon successful completion.
+endlegend
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+title System Architecture: Configuration Management
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Configuration Manager" as CM
+    component "File System Handler" as FSH
+    database "list_config Directory" as Storage
+}
+
+interface "Create Configuration" as CreateConfig
+
+User -> CM : Request New Configuration
+CM -> CM : Validate Request
+CM -> FSH : Request File Creation
+FSH -> Storage : Write File
+Storage --> FSH : Success/Failure
+FSH --> CM : Status
+CM --> User : Confirmation
+@enduml

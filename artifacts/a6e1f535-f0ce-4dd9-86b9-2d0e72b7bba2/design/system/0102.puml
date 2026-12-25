@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - Data Partitioning (SAR-0102)
+
+package "System Boundary" {
+    actor "Data Source" as DS
+    component "Data Processor" as DP
+    component "Storage Manager" as SM
+    
+    database "Dataset" as DB
+    
+    component "Training Set" as TS
+    component "Validation Set" as VS
+    component "Test Set" as TS_Test
+}
+
+DS -> DP : Provide Input Dataset
+DP -> DB : Read Raw Data
+DP -> DP : Partition Data (80/10/10)
+DP -> TS : Allocate 80% Training Data
+DP -> VS : Allocate 10% Validation Data
+DP -> TS_Test : Allocate 10% Test Data
+TS -> SM : Store Training Data
+VS -> SM : Store Validation Data
+TS_Test -> SM : Store Test Data
+@enduml

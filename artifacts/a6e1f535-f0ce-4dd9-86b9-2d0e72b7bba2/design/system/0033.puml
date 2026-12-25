@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: CAN Bus Visual Representation (SAR-0033)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+== System Boundary ==
+node "Car Electrical System" {
+    
+    == Internal CAN Bus Architecture ==
+    component [CAN Controller] as CAN_Ctrl
+    component [Bus Manager] as Bus_Mgr
+    component [Data Frame Handler] as Frame_Handler
+    
+    database "CAN Message Database" as DB
+    
+    [CAN Controller] <-> [Bus Manager] : "Raw Data"
+    [Bus Manager] <-> [Data Frame Handler] : "Parsed Frames"
+    [Data Frame Handler] <-> DB : "Query/Update"
+}
+
+== External Actors ==
+actor "Vehicle Sensors" as Sensors
+actor "ECUs" as ECUs
+actor "Diagnostic Tool" as Tool
+
+== Interfaces ==
+Sensors --> [CAN Controller] : "Signal Input"
+ECUs <-> [Bus Manager] : "Control Signals"
+Tool --> [Data Frame Handler] : "Diagnostic Request"
+
+== Interactions ==
+note right of CAN_Ctrl : Provides visual representation of internal bus topology
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+title System Architecture: Lane Detection Integration
+
+package "System Boundary" {
+    component "Lane Segmentation Model" as LSM
+    component "Lane Detection Algorithm" as LDA
+    component "Unified Output Processor" as UOP
+    
+    interface "Segmentation Data" as SD
+    interface "Detection Data" as DD
+    interface "Unified Result" as UR
+}
+
+actor "Sensor Input" as Sensor
+actor "Navigation System" as Nav
+
+SD <.. LSM : "Input"
+DD <.. LDA : "Input"
+LSM -- SD : "Output"
+LDA -- DD : "Output"
+
+SD --> UOP : "Merge"
+DD --> UOP : "Merge"
+UOP -- UR : "Confidence Score >= 90%"
+
+Sensor --> LSM : "Raw Data"
+Sensor --> LDA : "Raw Data"
+UOP --> Nav : "Unified Output"
+
+note right of UOP : "Integrates models\nfor unified output"
+@enduml

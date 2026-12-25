@@ -1,0 +1,25 @@
+@startuml
+title System Architecture - SAR-0137
+
+package "System Boundary" {
+    actor "User" as User
+    
+    component "Access Control Manager" as ACM
+    component "File System Interface" as FSI
+    component "Legacy Configuration File" as ConfigFile
+    
+    interface "Write Permission Check" as WriteCheck
+    interface "File Access" as FileAccess
+}
+
+User -> ACM : Request File Modification
+ACM -> WriteCheck : Validate Permissions
+WriteCheck -> FSI : Check Directory Write Access
+FSI -> ConfigFile : Verify Restriction
+ConfigFile -> FSI : Access Denied/Granted
+FSI -> WriteCheck : Return Status
+WriteCheck -> ACM : Permission Result
+ACM -> User : Notify Result
+
+note right of ACM : Restricts write permissions to directory
+@enduml

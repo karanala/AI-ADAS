@@ -1,0 +1,27 @@
+@startuml
+title System Architecture: Coordinate to Sinusoid Mapping
+
+package "System Boundary" {
+    component "Coordinate Space (A)" as CS_A
+    component "Mapping Engine" as ME
+    component "Sinusoid Space (B)" as SS_B
+    
+    interface "Mapping Interface" as MI
+    
+    ME -down-> MI
+    MI -down-> SS_B
+    CS_A -right-> MI
+}
+
+actor "Data Source" as DS
+actor "Data Consumer" as DC
+
+DS -> CS_A : Provide Coordinates
+CS_A -> ME : Request Mapping
+ME -> SS_B : Generate Sinusoid
+SS_B -> ME : Return Parameters
+ME -> CS_A : Map Result
+CS_A -> DC : Output Data
+
+note right of ME : Maps point to sinusoid\nwith frequency/amplitude
+@enduml

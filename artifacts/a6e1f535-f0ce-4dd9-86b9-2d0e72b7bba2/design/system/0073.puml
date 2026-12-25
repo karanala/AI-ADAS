@@ -1,0 +1,32 @@
+@startuml
+title System Architecture - SAR-0073
+
+package "System Boundary" {
+    node "Model Execution Engine" {
+        component [PyTorch Framework] as PyTorch
+        component [Model Runner] as Runner
+        component [Model Repository] as Repo
+    }
+    
+    component [Interface Manager] as Interface
+}
+
+actor "User" as User
+actor "Data Source" as DataSource
+
+label "Requirement: SYS-01@G6/SYS-0073"
+note right of PyTorch : Supports PyTorch version 0.4.1
+
+User -> Interface : Submit Model Execution Request
+Interface -> Runner : Forward Request
+Runner -> Repo : Fetch Model Weights
+Repo -> Runner : Return Weights
+Runner -> PyTorch : Execute Model
+PyTorch -> Runner : Return Results
+Runner -> Interface : Return Results
+Interface -> User : Display Output
+
+DataSource -> Runner : Provide Input Data
+Runner -> PyTorch : Process Data
+
+@enduml

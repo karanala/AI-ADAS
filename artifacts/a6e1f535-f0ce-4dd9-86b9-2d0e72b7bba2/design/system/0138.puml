@@ -1,0 +1,18 @@
+@startuml
+title System Architecture - SAR-0138
+
+package "System Boundary" {
+    actor "User" as User
+    component "Training Engine" as Engine
+    component "Storage Manager" as Storage
+    database "saved_models" as Folder
+}
+
+User -> Engine : Initiate Training
+Engine -> Engine : Execute Training Iteration
+Engine -> Storage : Request Save (Model & History)
+Storage -> Folder : Write Data
+Folder --> Storage : Confirm Write
+Storage --> Engine : Success
+Engine --> User : Iteration Complete
+@enduml

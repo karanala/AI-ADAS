@@ -1,0 +1,24 @@
+@startuml
+title System Architecture - SAR-0106
+
+package "System Boundary" {
+    actor "User" as U
+    
+    component "Activation Controller" as AC
+    component "Environment Manager" as EM
+    component "Command Processor" as CP
+    
+    interface "Activation Command" as I1
+    interface "Activation Status" as I2
+}
+
+U -> I1 : Issue Activation Command
+I1 -> CP : Receive Command
+CP -> AC : Validate Command
+AC -> EM : Trigger Activation
+EM -> AC : Confirm Activation
+AC -> I2 : Update Status
+I2 -> U : Notify Activation Success
+
+note right of AC : Activation < 5 seconds
+@enduml

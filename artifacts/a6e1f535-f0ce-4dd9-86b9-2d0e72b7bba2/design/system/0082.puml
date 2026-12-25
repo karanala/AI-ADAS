@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: TensorRT Engine Storage (SAR-0082)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User/System Trigger" as User
+actor "Storage Hardware" as DiskStorage
+
+package "System Boundary" {
+    component [Conversion Process] as Conversion
+    component [File Writer] as FileWriter
+    database "Hard Disk Storage" as Storage
+    
+    component [TensorRT Engine] as EngineFile
+}
+
+User -> Conversion : Initiate Conversion
+Conversion -> FileWriter : Send Serialized Engine Data
+note right of FileWriter : Requirement: Write to disk within 5 seconds of completion
+
+FileWriter -> EngineFile : Write Data
+EngineFile -> Storage : Persist File
+
+Storage <.. DiskStorage : Physical Storage
+Conversion ..> FileWriter : Allocated to
+FileWriter ..> EngineFile : Data Output
+
+legend
+  Requirement: SYS-01@G6/SYS-0082
+  Action: Write serialized TensorRT engine file to designated hard disk storage.
+  Constraint: Within 5 seconds of conversion completion.
+endlegend
+@enduml

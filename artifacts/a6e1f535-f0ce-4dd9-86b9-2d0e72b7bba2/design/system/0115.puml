@@ -1,0 +1,19 @@
+@startuml
+package "OpenADAS Environment" {
+    component "User Interface" as UI
+    component "Model Processor" as MP
+    database "ONNX Model Store" as DB
+}
+
+actor "User" as User
+interface "Input Interface" as InputInt
+
+User -> InputInt : Provide ONNX File
+InputInt -> UI : Submit File
+UI -> MP : Process Request
+MP -> DB : Retrieve Model
+DB -> MP : Model Data
+MP -> UI : Processing Result
+UI -> User : Display Output
+}
+@enduml

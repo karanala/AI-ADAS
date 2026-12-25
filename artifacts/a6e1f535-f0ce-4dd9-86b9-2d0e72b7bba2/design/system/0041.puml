@@ -1,0 +1,27 @@
+@startuml
+title System Architecture - SAR-0041
+
+== System Boundary ==
+node "System Boundary" {
+    [CAN Bus Controller] as CBC
+    [Data Transmission Module] as DTM
+}
+
+== External Actors ==
+actor "External Device" as ExternalDevice
+actor "Internal System Component" as InternalComponent
+
+== Interfaces ==
+database "CAN Bus" as CANBus
+
+== Interactions ==
+InternalComponent -> DTM : Provide Data
+DTM -> CBC : Forward Data
+CBC -> CANBus : Transmit (Unencrypted)
+CANBus -> ExternalDevice : Receive Data
+
+legend
+  Requirement: The system shall transmit CAN bus data without encryption.
+  ID: SAR-0041
+endlegend
+@enduml

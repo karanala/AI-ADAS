@@ -1,0 +1,20 @@
+@startuml
+package "System Boundary" {
+    component "Training Data Manager" as TDM
+    component "Image Repository" as IR
+    interface "Data Access" as DA
+}
+
+actor "System Administrator" as Admin
+actor "Training Model" as Model
+
+Admin -> TDM : Request Dataset
+TDM -> IR : Fetch 18000+ Images
+IR -> TDM : Provide Image Data
+TDM -> Model : Deliver Training Dataset
+Model -> TDM : Acknowledge Receipt
+}
+
+DA -- TDM
+DA -- IR
+@enduml

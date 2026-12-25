@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: Searchable Index (SAR-0042)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "Data Source" as DataSource
+
+package "System Boundary" {
+    component [Searchable Index Service] as IndexService
+    component [Data Processing Engine] as Processor
+    database "Data Store" as DB
+    
+    interface "Search API" as SearchInterface
+    interface "Ingestion Interface" as IngestInterface
+}
+
+DataSource -> IngestInterface : Provide Instructions/Data
+IngestInterface -> Processor : Forward Data
+Processor -> DB : Store Data Points
+Processor -> IndexService : Update Index
+
+User -> SearchInterface : Query Data Points
+SearchInterface -> IndexService : Request Search
+IndexService -> DB : Retrieve Data
+IndexService -> SearchInterface : Return Results
+
+note right of IndexService : Provides searchable index of all data points associated with instructions
+@enduml

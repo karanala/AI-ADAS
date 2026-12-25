@@ -1,0 +1,28 @@
+@startuml
+title System Architecture: OBD-II Connection (SAR-0028)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Vehicle" as Vehicle
+actor "External Diagnostic Tool" as Tool
+
+package "System Boundary" {
+    component "OBD-II Physical Interface" as PhysicalInterface
+    component "Data Communication Layer" as DataLayer
+    
+    database "Vehicle Data" as VehicleData
+}
+
+Vehicle <-> PhysicalInterface : "OBD-II to DB9 Cable"
+PhysicalInterface <-> DataLayer : "Internal Connection"
+DataLayer <-> Tool : "Diagnostic Data"
+DataLayer <-> VehicleData : "Query/Response"
+
+note right of PhysicalInterface
+  Requirement:
+  Compatible with 
+  OBD-II to DB9 cable
+end note
+
+@enduml

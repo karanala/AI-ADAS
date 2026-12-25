@@ -1,0 +1,30 @@
+@startuml
+title System Architecture: Virtual Environment Management (SYS-0071)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "Anaconda/Miniconda" as ExternalTool <<System>>
+
+package "System Boundary" {
+    component "Environment Manager" as EnvManager
+    component "Task Configuration" as TaskConfig
+    component "Environment Registry" as Registry
+    
+    database "Virtual Environments" as Storage
+}
+
+User -> EnvManager : Request Environment Creation
+EnvManager -> TaskConfig : Retrieve Task Requirements
+TaskConfig -> Registry : Check Existing Environments
+Registry -> EnvManager : Return Status
+
+EnvManager -> ExternalTool : Execute Creation/Management Command
+ExternalTool -> EnvManager : Confirmation of Environment Status
+
+EnvManager -> Storage : Persist Configuration
+EnvManager -> User : Notify Success/Failure
+
+note right of EnvManager : Supports independent virtual environments for distinct tasks
+@enduml

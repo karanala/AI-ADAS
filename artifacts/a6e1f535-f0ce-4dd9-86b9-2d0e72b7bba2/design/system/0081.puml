@@ -1,0 +1,34 @@
+@startuml
+title System Architecture: ONNX to TensorRT Conversion Utility (SYS-0081)
+
+skinparam componentStyle uml2
+skinparam actorStyle awesome
+
+actor "Data Scientist" as User
+actor "Inference Platform" as Platform
+
+package "System Boundary: Conversion Utility" {
+    
+    component [ONNX Model Input] as InputSource
+    component [Conversion Engine] as Converter
+    component [TensorRT Engine Output] as OutputSink
+    
+    database "Model Repository" as Repo
+    
+    component [Configuration Manager] as Config
+    component [Platform Adapter] as Adapter
+}
+
+User -> InputSource : Provide ONNX Model
+InputSource -> Converter : Submit Model for Conversion
+Converter -> Config : Retrieve Platform Specs
+Config -> Converter : Provide Parameters
+Converter -> Adapter : Request Platform-Specific Optimization
+Adapter -> Converter : Return Optimized Parameters
+Converter -> OutputSink : Generate TensorRT Engine
+OutputSink -> Platform : Deploy for Inference
+
+note right of Converter : Handles transformation logic for specified inference platforms
+note left of Adapter : Manages platform-specific constraints
+
+@enduml
